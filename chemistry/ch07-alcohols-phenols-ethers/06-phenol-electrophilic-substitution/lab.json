@@ -1,0 +1,27 @@
+{
+  "slug": "06-phenol-electrophilic-substitution-c12",
+  "title": "Reactions of phenols — electrophilic substitution",
+  "description": "Interactive experiment for Reactions of phenols — electrophilic substitution.",
+  "subject": "Chemistry",
+  "class": 12,
+  "curriculum": {
+    "book": "Chemistry Part I & II",
+    "chapterNo": 7,
+    "chapter": "Alcohols, Phenols and Ethers",
+    "topicNo": 6,
+    "topic": "Reactions of phenols — electrophilic substitution"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "PHENOL REACTIONS",
+    "description": "Interactive experiment for Reactions of phenols — electrophilic substitution.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Reactions of phenols — electrophilic substitution"
+  ]
+}

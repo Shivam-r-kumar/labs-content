@@ -1,0 +1,27 @@
+{
+  "slug": "06-stereochemistry-and-optical-activity-c12",
+  "title": "Stereochemistry and optical activity",
+  "description": "Interactive experiment for Stereochemistry and optical activity.",
+  "subject": "Chemistry",
+  "class": 12,
+  "curriculum": {
+    "book": "Chemistry Part I & II",
+    "chapterNo": 6,
+    "chapter": "Haloalkanes and Haloarenes",
+    "topicNo": 6,
+    "topic": "Stereochemistry and optical activity"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "OPTICAL ACTIVITY",
+    "description": "Interactive experiment for Stereochemistry and optical activity.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Stereochemistry and optical activity"
+  ]
+}

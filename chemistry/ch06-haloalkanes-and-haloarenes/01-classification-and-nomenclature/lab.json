@@ -1,0 +1,27 @@
+{
+  "slug": "01-classification-and-nomenclature-c12",
+  "title": "Classification and nomenclature",
+  "description": "Interactive experiment for Classification and nomenclature.",
+  "subject": "Chemistry",
+  "class": 12,
+  "curriculum": {
+    "book": "Chemistry Part I & II",
+    "chapterNo": 6,
+    "chapter": "Haloalkanes and Haloarenes",
+    "topicNo": 1,
+    "topic": "Classification and nomenclature"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "HALO COMPOUND MAP",
+    "description": "Interactive experiment for Classification and nomenclature.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Classification and nomenclature"
+  ]
+}

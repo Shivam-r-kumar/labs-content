@@ -1,0 +1,27 @@
+{
+  "slug": "03-preparation-of-alcohols-and-phenols-c12",
+  "title": "Preparation of alcohols and phenols",
+  "description": "Interactive experiment for Preparation of alcohols and phenols.",
+  "subject": "Chemistry",
+  "class": 12,
+  "curriculum": {
+    "book": "Chemistry Part I & II",
+    "chapterNo": 7,
+    "chapter": "Alcohols, Phenols and Ethers",
+    "topicNo": 3,
+    "topic": "Preparation of alcohols and phenols"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "PREPARATION ROUTES",
+    "description": "Interactive experiment for Preparation of alcohols and phenols.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Preparation of alcohols and phenols"
+  ]
+}

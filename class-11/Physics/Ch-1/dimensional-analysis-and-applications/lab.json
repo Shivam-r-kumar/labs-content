@@ -1,0 +1,30 @@
+{
+  "slug": "dimensional-analysis-and-applications-c11",
+  "title": "Dimensional Analysis and Its Applications",
+  "description": "Use dimensional homogeneity to check equations, derive relations up to dimensionless constants, and convert units between systems.",
+  "subject": "Physics",
+  "class": 11,
+  "curriculum": {
+    "book": "Physics Part I",
+    "chapterNo": 1,
+    "chapter": "Units and Measurements",
+    "topicNo": 6,
+    "topic": "Dimensional Analysis and Its Applications"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Dimensional Analysis Pro",
+    "description": "Use dimensional homogeneity to check equations, derive relations up to dimensionless constants, and convert units between systems.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Test homogeneity",
+    "Find exponents",
+    "Convert units",
+    "Know the limits"
+  ]
+}

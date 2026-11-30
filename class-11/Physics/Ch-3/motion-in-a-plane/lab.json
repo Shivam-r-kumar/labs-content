@@ -1,0 +1,30 @@
+{
+  "slug": "motion-in-a-plane-c11",
+  "title": "Motion in a Plane",
+  "description": "Describe two-dimensional motion with position and velocity components along perpendicular axes.",
+  "subject": "Physics",
+  "class": 11,
+  "curriculum": {
+    "book": "Physics Part I",
+    "chapterNo": 4,
+    "chapter": "Motion in a Plane",
+    "topicNo": 6,
+    "topic": "Motion in a Plane"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Plane Motion Navigator",
+    "description": "Describe two-dimensional motion with position and velocity components along perpendicular axes.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Track x and y coordinates",
+    "Read the position vector",
+    "Find velocity components",
+    "Find speed and direction"
+  ]
+}

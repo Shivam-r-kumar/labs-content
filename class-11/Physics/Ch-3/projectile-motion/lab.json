@@ -1,0 +1,30 @@
+{
+  "slug": "projectile-motion-c11",
+  "title": "Projectile Motion",
+  "description": "Explore ideal projectile motion with constant downward gravity and no air resistance.",
+  "subject": "Physics",
+  "class": 11,
+  "curriculum": {
+    "book": "Physics Part I",
+    "chapterNo": 4,
+    "chapter": "Motion in a Plane",
+    "topicNo": 8,
+    "topic": "Projectile Motion"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Projectile Motion Analyst",
+    "description": "Explore ideal projectile motion with constant downward gravity and no air resistance.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Set launch speed and angle",
+    "Separate horizontal and vertical motion",
+    "Find flight time, height, and range",
+    "Animate the trajectory"
+  ]
+}

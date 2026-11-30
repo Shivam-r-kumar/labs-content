@@ -1,0 +1,30 @@
+{
+  "slug": "aristotles-fallacy-c11",
+  "title": "Aristotle's Fallacy",
+  "description": "Test the idea that a continuing force is needed to keep an object moving. After a brief push, compare motion on surfaces with different friction.",
+  "subject": "Physics",
+  "class": 11,
+  "curriculum": {
+    "book": "Physics Part I & II",
+    "chapterNo": 4,
+    "chapter": "Laws of Motion",
+    "topicNo": 1,
+    "topic": "Aristotle's Fallacy"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Motion and Inertia Explorer",
+    "description": "Test the idea that a continuing force is needed to keep an object moving. After a brief push, compare motion on surfaces with different friction.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Aristotle’s claim about motion",
+    "Release after a brief push",
+    "Compare smooth and rough surfaces",
+    "Identify friction as the cause of slowing"
+  ]
+}

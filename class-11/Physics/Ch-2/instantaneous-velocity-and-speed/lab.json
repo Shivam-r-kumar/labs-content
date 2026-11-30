@@ -1,0 +1,30 @@
+{
+  "slug": "instantaneous-velocity-and-speed-c11",
+  "title": "Instantaneous Velocity and Speed",
+  "description": "Explore the velocity of an object at a particular instant, distinguish velocity from speed, and compare the tangent with a short-interval average.",
+  "subject": "Physics",
+  "class": 11,
+  "curriculum": {
+    "book": "Physics Part I",
+    "chapterNo": 3,
+    "chapter": "Motion in a Straight Line",
+    "topicNo": 3,
+    "topic": "Instantaneous Velocity and Speed"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Velocity & Speed Tracker",
+    "description": "Explore the velocity of an object at a particular instant, distinguish velocity from speed, and compare the tangent with a short-interval average.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Position changes with time",
+    "Estimate velocity over a small interval",
+    "Read instantaneous velocity from the tangent",
+    "Distinguish velocity from speed"
+  ]
+}

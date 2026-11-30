@@ -1,0 +1,30 @@
+{
+  "slug": "constant-acceleration-in-a-plane-c11",
+  "title": "Motion in a Plane with Constant Acceleration",
+  "description": "Follow a particle whose acceleration vector is constant and calculate its position and velocity at any time.",
+  "subject": "Physics",
+  "class": 11,
+  "curriculum": {
+    "book": "Physics Part I",
+    "chapterNo": 4,
+    "chapter": "Motion in a Plane",
+    "topicNo": 7,
+    "topic": "Motion in a Plane with Constant Acceleration"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "2D Acceleration Explorer",
+    "description": "Follow a particle whose acceleration vector is constant and calculate its position and velocity at any time.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Set initial velocity",
+    "Set constant acceleration",
+    "Trace the curved path",
+    "Calculate position and velocity"
+  ]
+}

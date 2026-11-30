@@ -1,0 +1,27 @@
+{
+  "slug": "07-methanol-and-ethanol-c12",
+  "title": "Commercially important alcohols — methanol and ethanol",
+  "description": "Interactive experiment for Commercially important alcohols — methanol and ethanol.",
+  "subject": "Chemistry",
+  "class": 12,
+  "curriculum": {
+    "book": "Chemistry Part I & II",
+    "chapterNo": 7,
+    "chapter": "Alcohols, Phenols and Ethers",
+    "topicNo": 7,
+    "topic": "Commercially important alcohols — methanol and ethanol"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "METHANOL AND ETHANOL",
+    "description": "Interactive experiment for Commercially important alcohols — methanol and ethanol.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Commercially important alcohols — methanol and ethanol"
+  ]
+}

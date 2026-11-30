@@ -1,0 +1,27 @@
+{
+  "slug": "03-methods-of-preparation-c12",
+  "title": "Methods of preparation",
+  "description": "Interactive experiment for Methods of preparation.",
+  "subject": "Chemistry",
+  "class": 12,
+  "curriculum": {
+    "book": "Chemistry Part I & II",
+    "chapterNo": 6,
+    "chapter": "Haloalkanes and Haloarenes",
+    "topicNo": 3,
+    "topic": "Methods of preparation"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "PREPARATION ROUTES",
+    "description": "Interactive experiment for Methods of preparation.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Methods of preparation"
+  ]
+}

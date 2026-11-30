@@ -1,0 +1,27 @@
+{
+  "slug": "02-structures-of-functional-groups-c12",
+  "title": "Structures of functional groups",
+  "description": "Interactive experiment for Structures of functional groups.",
+  "subject": "Chemistry",
+  "class": 12,
+  "curriculum": {
+    "book": "Chemistry Part I & II",
+    "chapterNo": 7,
+    "chapter": "Alcohols, Phenols and Ethers",
+    "topicNo": 2,
+    "topic": "Structures of functional groups"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "OXYGEN GROUP STRUCTURES",
+    "description": "Interactive experiment for Structures of functional groups.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Structures of functional groups"
+  ]
+}

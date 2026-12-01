@@ -1,0 +1,29 @@
+{
+  "slug": "types-of-reactions-combination-decomposition-displacement-double-displacement-c10",
+  "title": "Types of reactions — combination, decomposition, displacement, double displacement",
+  "description": "Explore Types of reactions — combination, decomposition, displacement, double displacement through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 1,
+    "chapter": "Chemical Reactions and Equations",
+    "topicNo": 2,
+    "topic": "Types of reactions — combination, decomposition, displacement, double displacement"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Types of reactions — combination, decomposition, displacement, double displacement Explorer",
+    "description": "Demonstrate your understanding of Types of reactions — combination, decomposition, displacement, double displacement.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Types of reactions — combination, decomposition, displacement, double displacement",
+    "Adjust values for Types of reactions — combination, decomposition, displacement, double displacement",
+    "Compare settings for Types of reactions — combination, decomposition, displacement, double displacement"
+  ]
+}

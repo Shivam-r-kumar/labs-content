@@ -1,0 +1,29 @@
+{
+  "slug": "reproductive-health-and-contraception-c10",
+  "title": "Reproductive health and contraception",
+  "description": "Explore Reproductive health and contraception through an interactive Class 10 Biology model.",
+  "subject": "Biology",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 7,
+    "chapter": "How do Organisms Reproduce?",
+    "topicNo": 6,
+    "topic": "Reproductive health and contraception"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Reproductive health and contraception Explorer",
+    "description": "Demonstrate your understanding of Reproductive health and contraception.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Reproductive health and contraception",
+    "Adjust values for Reproductive health and contraception",
+    "Compare settings for Reproductive health and contraception"
+  ]
+}

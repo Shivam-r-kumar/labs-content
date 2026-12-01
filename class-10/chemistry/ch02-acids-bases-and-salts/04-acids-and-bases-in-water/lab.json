@@ -1,0 +1,29 @@
+{
+  "slug": "acids-and-bases-in-water-c10",
+  "title": "Acids and bases in water",
+  "description": "Explore Acids and bases in water through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 2,
+    "chapter": "Acids, Bases and Salts",
+    "topicNo": 4,
+    "topic": "Acids and bases in water"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Acids and bases in water Explorer",
+    "description": "Demonstrate your understanding of Acids and bases in water.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Acids and bases in water",
+    "Adjust values for Acids and bases in water",
+    "Compare settings for Acids and bases in water"
+  ]
+}

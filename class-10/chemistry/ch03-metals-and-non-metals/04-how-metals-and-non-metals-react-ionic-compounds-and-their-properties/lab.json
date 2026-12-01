@@ -1,0 +1,29 @@
+{
+  "slug": "how-metals-and-non-metals-react-ionic-compounds-and-their-properties-c10",
+  "title": "How metals and non-metals react — ionic compounds and their properties",
+  "description": "Explore How metals and non-metals react — ionic compounds and their properties through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 3,
+    "chapter": "Metals and Non-metals",
+    "topicNo": 4,
+    "topic": "How metals and non-metals react — ionic compounds and their properties"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "How metals and non-metals react — ionic compounds and their properties Explorer",
+    "description": "Demonstrate your understanding of How metals and non-metals react — ionic compounds and their properties.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore How metals and non-metals react — ionic compounds and their properties",
+    "Adjust values for How metals and non-metals react — ionic compounds and their properties",
+    "Compare settings for How metals and non-metals react — ionic compounds and their properties"
+  ]
+}

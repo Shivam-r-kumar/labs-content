@@ -1,0 +1,29 @@
+{
+  "slug": "ecosystem-and-its-components-c10",
+  "title": "Ecosystem and its components",
+  "description": "Explore Ecosystem and its components through an interactive Class 10 Biology model.",
+  "subject": "Biology",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 13,
+    "chapter": "Our Environment",
+    "topicNo": 1,
+    "topic": "Ecosystem and its components"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Ecosystem and its components Explorer",
+    "description": "Demonstrate your understanding of Ecosystem and its components.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Ecosystem and its components",
+    "Adjust values for Ecosystem and its components",
+    "Compare settings for Ecosystem and its components"
+  ]
+}

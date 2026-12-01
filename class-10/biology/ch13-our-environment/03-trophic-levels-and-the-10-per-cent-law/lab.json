@@ -1,0 +1,29 @@
+{
+  "slug": "trophic-levels-and-the-10-per-cent-law-c10",
+  "title": "Trophic levels and the 10 per cent law",
+  "description": "Explore Trophic levels and the 10 per cent law through an interactive Class 10 Biology model.",
+  "subject": "Biology",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 13,
+    "chapter": "Our Environment",
+    "topicNo": 3,
+    "topic": "Trophic levels and the 10 per cent law"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Trophic levels and the 10 per cent law Explorer",
+    "description": "Demonstrate your understanding of Trophic levels and the 10 per cent law.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Trophic levels and the 10 per cent law",
+    "Adjust values for Trophic levels and the 10 per cent law",
+    "Compare settings for Trophic levels and the 10 per cent law"
+  ]
+}

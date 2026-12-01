@@ -1,0 +1,29 @@
+{
+  "slug": "saturated-and-unsaturated-compounds-c10",
+  "title": "Saturated and unsaturated compounds",
+  "description": "Explore Saturated and unsaturated compounds through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 4,
+    "chapter": "Carbon and its Compounds",
+    "topicNo": 3,
+    "topic": "Saturated and unsaturated compounds"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Saturated and unsaturated compounds Explorer",
+    "description": "Demonstrate your understanding of Saturated and unsaturated compounds.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Saturated and unsaturated compounds",
+    "Adjust values for Saturated and unsaturated compounds",
+    "Compare settings for Saturated and unsaturated compounds"
+  ]
+}

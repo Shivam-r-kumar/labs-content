@@ -1,0 +1,29 @@
+{
+  "slug": "reactions-with-metals-carbonates-and-hydrogencarbonates-c10",
+  "title": "Reactions with metals, carbonates and hydrogencarbonates",
+  "description": "Explore Reactions with metals, carbonates and hydrogencarbonates through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 2,
+    "chapter": "Acids, Bases and Salts",
+    "topicNo": 2,
+    "topic": "Reactions with metals, carbonates and hydrogencarbonates"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Reactions with metals, carbonates and hydrogencarbonates Explorer",
+    "description": "Demonstrate your understanding of Reactions with metals, carbonates and hydrogencarbonates.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Reactions with metals, carbonates and hydrogencarbonates",
+    "Adjust values for Reactions with metals, carbonates and hydrogencarbonates",
+    "Compare settings for Reactions with metals, carbonates and hydrogencarbonates"
+  ]
+}

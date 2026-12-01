@@ -1,0 +1,29 @@
+{
+  "slug": "plant-hormones-c10",
+  "title": "Plant hormones",
+  "description": "Explore Plant hormones through an interactive Class 10 Biology model.",
+  "subject": "Biology",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 6,
+    "chapter": "Control and Coordination",
+    "topicNo": 5,
+    "topic": "Plant hormones"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Plant hormones Explorer",
+    "description": "Demonstrate your understanding of Plant hormones.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Plant hormones",
+    "Adjust values for Plant hormones",
+    "Compare settings for Plant hormones"
+  ]
+}

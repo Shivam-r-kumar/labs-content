@@ -1,0 +1,29 @@
+{
+  "slug": "corrosion-and-its-prevention-alloys-c10",
+  "title": "Corrosion and its prevention, alloys",
+  "description": "Explore Corrosion and its prevention, alloys through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 3,
+    "chapter": "Metals and Non-metals",
+    "topicNo": 7,
+    "topic": "Corrosion and its prevention, alloys"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Corrosion and its prevention, alloys Explorer",
+    "description": "Demonstrate your understanding of Corrosion and its prevention, alloys.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Corrosion and its prevention, alloys",
+    "Adjust values for Corrosion and its prevention, alloys",
+    "Compare settings for Corrosion and its prevention, alloys"
+  ]
+}

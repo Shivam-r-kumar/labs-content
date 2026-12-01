@@ -1,0 +1,29 @@
+{
+  "slug": "effects-of-oxidation-in-everyday-life-corrosion-and-rancidity-c10",
+  "title": "Effects of oxidation in everyday life — corrosion and rancidity",
+  "description": "Explore Effects of oxidation in everyday life — corrosion and rancidity through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 1,
+    "chapter": "Chemical Reactions and Equations",
+    "topicNo": 4,
+    "topic": "Effects of oxidation in everyday life — corrosion and rancidity"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Effects of oxidation in everyday life — corrosion and rancidity Explorer",
+    "description": "Demonstrate your understanding of Effects of oxidation in everyday life — corrosion and rancidity.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Effects of oxidation in everyday life — corrosion and rancidity",
+    "Adjust values for Effects of oxidation in everyday life — corrosion and rancidity",
+    "Compare settings for Effects of oxidation in everyday life — corrosion and rancidity"
+  ]
+}

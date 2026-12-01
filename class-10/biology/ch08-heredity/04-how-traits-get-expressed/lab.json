@@ -1,0 +1,29 @@
+{
+  "slug": "how-traits-get-expressed-c10",
+  "title": "How traits get expressed",
+  "description": "Explore How traits get expressed through an interactive Class 10 Biology model.",
+  "subject": "Biology",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 8,
+    "chapter": "Heredity",
+    "topicNo": 4,
+    "topic": "How traits get expressed"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "How traits get expressed Explorer",
+    "description": "Demonstrate your understanding of How traits get expressed.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore How traits get expressed",
+    "Adjust values for How traits get expressed",
+    "Compare settings for How traits get expressed"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "accumulation-of-variation-during-reproduction-c10",
+  "title": "Accumulation of variation during reproduction",
+  "description": "Explore Accumulation of variation during reproduction through an interactive Class 10 Biology model.",
+  "subject": "Biology",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 8,
+    "chapter": "Heredity",
+    "topicNo": 1,
+    "topic": "Accumulation of variation during reproduction"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Accumulation of variation during reproduction Explorer",
+    "description": "Demonstrate your understanding of Accumulation of variation during reproduction.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Accumulation of variation during reproduction",
+    "Adjust values for Accumulation of variation during reproduction",
+    "Compare settings for Accumulation of variation during reproduction"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "reproduction-in-human-beings-male-and-female-reproductive-systems-c10",
+  "title": "Reproduction in human beings — male and female reproductive systems",
+  "description": "Explore Reproduction in human beings — male and female reproductive systems through an interactive Class 10 Biology model.",
+  "subject": "Biology",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 7,
+    "chapter": "How do Organisms Reproduce?",
+    "topicNo": 5,
+    "topic": "Reproduction in human beings — male and female reproductive systems"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Reproduction in human beings — male and female reproductive systems Explorer",
+    "description": "Demonstrate your understanding of Reproduction in human beings — male and female reproductive systems.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Reproduction in human beings — male and female reproductive systems",
+    "Adjust values for Reproduction in human beings — male and female reproductive systems",
+    "Compare settings for Reproduction in human beings — male and female reproductive systems"
+  ]
+}

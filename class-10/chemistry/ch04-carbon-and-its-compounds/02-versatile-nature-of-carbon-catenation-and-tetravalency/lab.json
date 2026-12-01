@@ -1,0 +1,29 @@
+{
+  "slug": "versatile-nature-of-carbon-catenation-and-tetravalency-c10",
+  "title": "Versatile nature of carbon — catenation and tetravalency",
+  "description": "Explore Versatile nature of carbon — catenation and tetravalency through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 4,
+    "chapter": "Carbon and its Compounds",
+    "topicNo": 2,
+    "topic": "Versatile nature of carbon — catenation and tetravalency"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Versatile nature of carbon — catenation and tetravalency Explorer",
+    "description": "Demonstrate your understanding of Versatile nature of carbon — catenation and tetravalency.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Versatile nature of carbon — catenation and tetravalency",
+    "Adjust values for Versatile nature of carbon — catenation and tetravalency",
+    "Compare settings for Versatile nature of carbon — catenation and tetravalency"
+  ]
+}

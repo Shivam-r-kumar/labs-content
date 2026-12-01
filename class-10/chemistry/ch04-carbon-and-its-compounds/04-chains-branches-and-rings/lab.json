@@ -1,0 +1,29 @@
+{
+  "slug": "chains-branches-and-rings-c10",
+  "title": "Chains, branches and rings",
+  "description": "Explore Chains, branches and rings through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 4,
+    "chapter": "Carbon and its Compounds",
+    "topicNo": 4,
+    "topic": "Chains, branches and rings"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Chains, branches and rings Explorer",
+    "description": "Demonstrate your understanding of Chains, branches and rings.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Chains, branches and rings",
+    "Adjust values for Chains, branches and rings",
+    "Compare settings for Chains, branches and rings"
+  ]
+}

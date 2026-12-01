@@ -1,0 +1,29 @@
+{
+  "slug": "how-our-activities-affect-the-environment-ozone-layer-depletion-c10",
+  "title": "How our activities affect the environment — ozone layer depletion",
+  "description": "Explore How our activities affect the environment — ozone layer depletion through an interactive Class 10 Biology model.",
+  "subject": "Biology",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 13,
+    "chapter": "Our Environment",
+    "topicNo": 5,
+    "topic": "How our activities affect the environment — ozone layer depletion"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "How our activities affect the environment — ozone layer depletion Explorer",
+    "description": "Demonstrate your understanding of How our activities affect the environment — ozone layer depletion.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore How our activities affect the environment — ozone layer depletion",
+    "Adjust values for How our activities affect the environment — ozone layer depletion",
+    "Compare settings for How our activities affect the environment — ozone layer depletion"
+  ]
+}

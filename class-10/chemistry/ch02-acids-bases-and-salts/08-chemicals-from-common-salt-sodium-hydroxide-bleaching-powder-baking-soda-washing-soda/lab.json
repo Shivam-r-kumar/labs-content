@@ -1,0 +1,29 @@
+{
+  "slug": "chemicals-from-common-salt-sodium-hydroxide-bleaching-powder-baking-soda-washing-soda-c10",
+  "title": "Chemicals from common salt — sodium hydroxide, bleaching powder, baking soda, washing soda",
+  "description": "Explore Chemicals from common salt — sodium hydroxide, bleaching powder, baking soda, washing soda through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 2,
+    "chapter": "Acids, Bases and Salts",
+    "topicNo": 8,
+    "topic": "Chemicals from common salt — sodium hydroxide, bleaching powder, baking soda, washing soda"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Chemicals from common salt — sodium hydroxide, bleaching powder, baking soda, washing soda Explorer",
+    "description": "Demonstrate your understanding of Chemicals from common salt — sodium hydroxide, bleaching powder, baking soda, washing soda.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Chemicals from common salt — sodium hydroxide, bleaching powder, baking soda, washing soda",
+    "Adjust values for Chemicals from common salt — sodium hydroxide, bleaching powder, baking soda, washing soda",
+    "Compare settings for Chemicals from common salt — sodium hydroxide, bleaching powder, baking soda, washing soda"
+  ]
+}

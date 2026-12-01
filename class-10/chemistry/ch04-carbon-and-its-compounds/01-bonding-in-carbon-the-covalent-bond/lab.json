@@ -1,0 +1,29 @@
+{
+  "slug": "bonding-in-carbon-the-covalent-bond-c10",
+  "title": "Bonding in carbon — the covalent bond",
+  "description": "Explore Bonding in carbon — the covalent bond through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 4,
+    "chapter": "Carbon and its Compounds",
+    "topicNo": 1,
+    "topic": "Bonding in carbon — the covalent bond"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Bonding in carbon — the covalent bond Explorer",
+    "description": "Demonstrate your understanding of Bonding in carbon — the covalent bond.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Bonding in carbon — the covalent bond",
+    "Adjust values for Bonding in carbon — the covalent bond",
+    "Compare settings for Bonding in carbon — the covalent bond"
+  ]
+}

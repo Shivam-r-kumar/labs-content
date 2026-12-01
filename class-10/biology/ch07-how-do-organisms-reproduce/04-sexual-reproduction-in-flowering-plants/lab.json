@@ -1,0 +1,29 @@
+{
+  "slug": "sexual-reproduction-in-flowering-plants-c10",
+  "title": "Sexual reproduction in flowering plants",
+  "description": "Explore Sexual reproduction in flowering plants through an interactive Class 10 Biology model.",
+  "subject": "Biology",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 7,
+    "chapter": "How do Organisms Reproduce?",
+    "topicNo": 4,
+    "topic": "Sexual reproduction in flowering plants"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Sexual reproduction in flowering plants Explorer",
+    "description": "Demonstrate your understanding of Sexual reproduction in flowering plants.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Sexual reproduction in flowering plants",
+    "Adjust values for Sexual reproduction in flowering plants",
+    "Compare settings for Sexual reproduction in flowering plants"
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "slug": "reactions-with-metals-carbonates-and-hydrogencarbonates-c10",
   "title": "Reactions with metals, carbonates and hydrogencarbonates",
-  "description": "Explore Reactions with metals, carbonates and hydrogencarbonates through an interactive Class 10 Chemistry model.",
+  "description": "Add zinc, magnesium, iron, copper, sodium carbonate, sodium hydrogencarbonate or marble to dilute HCl or H2SO4; watch the gas evolve, test it (pop test for H2, lime water for CO2) and calculate its volume from the balanced equation and limiting reactant.",
   "subject": "Chemistry",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,9 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Reactions with metals, carbonates and hydrogencarbonates",
-    "Adjust values for Reactions with metals, carbonates and hydrogencarbonates",
-    "Compare settings for Reactions with metals, carbonates and hydrogencarbonates"
+    "Compare which metals give hydrogen with dilute acid and why copper does not",
+    "Test the gas: pop test for H2 and lime water turning milky for CO2",
+    "Use moles and the balanced equation to find the gas volume and the limiting reactant",
+    "Predict and test which carbonate gives the most CO2 from equal masses"
   ]
 }

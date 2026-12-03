@@ -1,7 +1,7 @@
 {
   "slug": "how-metals-and-non-metals-react-ionic-compounds-and-their-properties-c10",
   "title": "How metals and non-metals react — ionic compounds and their properties",
-  "description": "Explore How metals and non-metals react — ionic compounds and their properties through an interactive Class 10 Chemistry model.",
+  "description": "Watch metal atoms (Na, K, Li, Mg, Ca) transfer electrons to chlorine or oxygen to form ions and an ionic compound, then heat or dissolve it to test melting point and electrical conductivity.",
   "subject": "Chemistry",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,9 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore How metals and non-metals react — ionic compounds and their properties",
-    "Adjust values for How metals and non-metals react — ionic compounds and their properties",
-    "Compare settings for How metals and non-metals react — ionic compounds and their properties"
+    "Choose a metal and non-metal and watch electrons transfer to form ions with noble-gas configurations",
+    "Read the ion charges, formula and balanced equation for compounds such as NaCl, MgCl2, Na2O and MgO",
+    "Heat the compound past its melting point or dissolve it in water and see when the bulb glows",
+    "Predict and test whether NaCl and MgO conduct at 1200 K, and compare melting points of compounds with 1+/1- and 2+/2- ions"
   ]
 }

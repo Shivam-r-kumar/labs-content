@@ -1,7 +1,7 @@
 {
   "slug": "salts-family-of-salts-and-their-ph-c10",
   "title": "Salts — family of salts and their pH",
-  "description": "Explore Salts — family of salts and their pH through an interactive Class 10 Chemistry model.",
+  "description": "Combine a parent acid (HCl, H2SO4, HNO3, CH3COOH, H2CO3) with a parent base (NaOH, KOH, NH4OH) to form a salt, see its family, balanced neutralisation equation and universal-indicator pH, and learn why salts are acidic, neutral or basic.",
   "subject": "Chemistry",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,9 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Salts — family of salts and their pH",
-    "Adjust values for Salts — family of salts and their pH",
-    "Compare settings for Salts — family of salts and their pH"
+    "Form salts from different acid–base pairs and write the balanced neutralisation equation",
+    "Group salts into families by common cation (sodium, potassium, ammonium) or anion (chloride, sulphate, nitrate, acetate, carbonate)",
+    "Predict and test the pH of NaCl, NH4Cl and Na2CO3 solutions with universal indicator",
+    "Explain how strong/weak parent acids and bases decide whether a salt is acidic, neutral or basic"
   ]
 }

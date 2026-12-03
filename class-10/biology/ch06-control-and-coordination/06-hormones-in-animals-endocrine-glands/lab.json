@@ -1,7 +1,7 @@
 {
   "slug": "hormones-in-animals-endocrine-glands-c10",
   "title": "Hormones in animals — endocrine glands",
-  "description": "Explore Hormones in animals — endocrine glands through an interactive Class 10 Biology model.",
+  "description": "Explore how endocrine glands release hormones into the blood: change blood glucose, dietary iodine and fear to see insulin feedback, thyroxine and goitre, and adrenaline acting on the heart.",
   "subject": "Biology",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,10 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Hormones in animals — endocrine glands",
-    "Adjust values for Hormones in animals — endocrine glands",
-    "Compare settings for Hormones in animals — endocrine glands"
+    "Locate the hypothalamus, pituitary, thyroid, adrenal glands, pancreas and testes/ovaries and the hormone each secretes",
+    "Raise blood glucose and watch insulin bring it back to normal by feedback",
+    "Lower dietary iodine to see thyroxine fall and a goitre develop",
+    "Switch on fear to see adrenaline speed up the heart",
+    "Predict and record how insulin release changes with blood glucose"
   ]
 }

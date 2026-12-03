@@ -1,7 +1,7 @@
 {
   "slug": "sex-determination-c10",
   "title": "Sex determination",
-  "description": "Explore Sex determination through an interactive Class 10 Biology model.",
+  "description": "Fertilise eggs with X- or Y-bearing sperm to see how a child's sex is inherited in humans (XX x XY gives a 1:1 ratio), watch the ratio settle as numbers grow, and compare with temperature-dependent sex determination in turtles.",
   "subject": "Biology",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,9 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Sex determination",
-    "Adjust values for Sex determination",
-    "Compare settings for Sex determination"
+    "Use the XX x XY cross and Punnett square to see why sperm decide a child's sex",
+    "Run small and large numbers of fertilisations and compare observed % girls with the expected 50 %",
+    "Switch to turtle eggs and change incubation temperature to see environment-determined sex",
+    "Record trials and explain why the boy:girl ratio approaches 1:1 only for large numbers"
   ]
 }

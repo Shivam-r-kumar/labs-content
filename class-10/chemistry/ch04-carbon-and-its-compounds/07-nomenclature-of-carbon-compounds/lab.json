@@ -1,7 +1,7 @@
 {
   "slug": "nomenclature-of-carbon-compounds-c10",
   "title": "Nomenclature of carbon compounds",
-  "description": "Explore Nomenclature of carbon compounds through an interactive Class 10 Chemistry model.",
+  "description": "Name carbon compounds by IUPAC rules: pick a chain of 1-6 carbons and a functional group (halo, -ol, -al, -one, -oic acid, -ene, -yne) to see the structural formula, molecular formula, mass and name build from stem plus prefix or suffix.",
   "subject": "Chemistry",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,8 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Nomenclature of carbon compounds",
-    "Adjust values for Nomenclature of carbon compounds",
-    "Compare settings for Nomenclature of carbon compounds"
+    "Build the name of a compound from its carbon stem and functional-group prefix or suffix",
+    "Compare structural and molecular formulae of alkanes, alkenes, alkynes, haloalkanes, alcohols, aldehydes, ketones and carboxylic acids",
+    "Investigate how successive members of a homologous series differ by -CH2- and 14 u"
   ]
 }

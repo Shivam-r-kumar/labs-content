@@ -1,7 +1,7 @@
 {
   "slug": "coordination-in-plants-immediate-responses-and-tropic-movements-c10",
   "title": "Coordination in plants — immediate responses and tropic movements",
-  "description": "Explore Coordination in plants — immediate responses and tropic movements through an interactive Class 10 Biology model.",
+  "description": "Touch a sensitive plant (Mimosa) to see a fast, turgor-based immediate response, then shine light, tilt the pot or add water to watch slow, auxin-driven phototropism, geotropism and hydrotropism of shoot and root.",
   "subject": "Biology",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,8 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Coordination in plants — immediate responses and tropic movements",
-    "Adjust values for Coordination in plants — immediate responses and tropic movements",
-    "Compare settings for Coordination in plants — immediate responses and tropic movements"
+    "Touch a Mimosa leaf and trace the cell-to-cell signal as leaflets fold and later reopen",
+    "Change light direction, pot tilt or water position and time to see shoot and root bend",
+    "Record trials and compare how bending depends on time and stimulus side"
   ]
 }

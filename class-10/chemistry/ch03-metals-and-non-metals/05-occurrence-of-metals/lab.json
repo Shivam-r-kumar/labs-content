@@ -1,7 +1,7 @@
 {
   "slug": "occurrence-of-metals-c10",
   "title": "Occurrence of metals",
-  "description": "Explore Occurrence of metals through an interactive Class 10 Chemistry model.",
+  "description": "Place metals on the reactivity series and see whether each occurs free or combined (oxide, sulphide, carbonate, chloride), its ore, the metal obtainable from a mass of ore and gangue, and the extraction method.",
   "subject": "Chemistry",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,9 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Occurrence of metals",
-    "Adjust values for Occurrence of metals",
-    "Compare settings for Occurrence of metals"
+    "Select a metal and see where it sits in the reactivity series and how it occurs in nature",
+    "Change ore mass and mineral percentage to calculate the metal obtainable and gangue to remove",
+    "Read the balanced extraction equations: electrolysis, roasting and reduction with carbon, or heat alone",
+    "Record trials across the series to test which metals are found in the free state"
   ]
 }

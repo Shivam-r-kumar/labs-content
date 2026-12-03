@@ -1,7 +1,7 @@
 {
   "slug": "functional-groups-c10",
   "title": "Functional groups",
-  "description": "Explore Functional groups through an interactive Class 10 Chemistry model.",
+  "description": "Attach functional groups (chloro, bromo, alcohol, aldehyde, ketone, carboxylic acid) to carbon chains of 1–6 atoms; see the structural formula, name, formula and molecular mass, test with blue litmus and NaHCO3, and discover that each homologous series grows by –CH2– (14 u).",
   "subject": "Chemistry",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,8 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Functional groups",
-    "Adjust values for Functional groups",
-    "Compare settings for Functional groups"
+    "Choose a functional group and chain length to build, name and write the formula of the compound",
+    "Test compounds with blue litmus and sodium hydrogencarbonate to identify the carboxylic acid",
+    "Predict and record how molecular mass changes between successive members of a homologous series"
   ]
 }

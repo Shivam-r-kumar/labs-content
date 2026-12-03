@@ -1,7 +1,7 @@
 {
   "slug": "homologous-series-c10",
   "title": "Homologous series",
-  "description": "Explore Homologous series through an interactive Class 10 Chemistry model.",
+  "description": "Step through members of six homologous series (alkanes, alkenes, alkynes, alcohols, aldehydes, carboxylic acids), see each new member add one –CH2– unit (+14 u), and compare how boiling point changes along a series.",
   "subject": "Chemistry",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,8 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Homologous series",
-    "Adjust values for Homologous series",
-    "Compare settings for Homologous series"
+    "Select a homologous series and build members with 1 to 10 carbon atoms from the structural formula",
+    "Calculate molecular mass and confirm successive members differ by –CH2– (14 u)",
+    "Record boiling points of several members and plot how they rise with chain length across different series"
   ]
 }

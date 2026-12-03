@@ -1,7 +1,7 @@
 {
   "slug": "corrosion-and-its-prevention-alloys-c10",
   "title": "Corrosion and its prevention, alloys",
-  "description": "Explore Corrosion and its prevention, alloys through an interactive Class 10 Chemistry model.",
+  "description": "Recreate the NCERT iron-nail rusting test: see that iron rusts only when both air and water are present, how salt and humidity speed it up, and how painting, chrome plating, galvanising and alloying (stainless steel) prevent corrosion.",
   "subject": "Chemistry",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,9 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Corrosion and its prevention, alloys",
-    "Adjust values for Corrosion and its prevention, alloys",
-    "Compare settings for Corrosion and its prevention, alloys"
+    "Compare iron nails in tubes with air + water, boiled water under oil, and dry air over anhydrous CaCl₂",
+    "Vary days and humidity and track rust (Fe₂O₃·xH₂O) with the balanced rusting equation",
+    "Test paint, chrome plating, galvanising and stainless steel, including scratched coatings",
+    "Record trials to check which conditions are needed for rusting and how alloys resist it"
   ]
 }

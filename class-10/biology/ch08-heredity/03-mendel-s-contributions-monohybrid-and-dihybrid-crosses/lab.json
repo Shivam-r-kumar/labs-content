@@ -1,7 +1,7 @@
 {
   "slug": "mendel-s-contributions-monohybrid-and-dihybrid-crosses-c10",
   "title": "Mendel's contributions — monohybrid and dihybrid crosses",
-  "description": "Explore Mendel's contributions — monohybrid and dihybrid crosses through an interactive Class 10 Biology model.",
+  "description": "Cross pea plants like Mendel: build Punnett squares for monohybrid, test and dihybrid crosses, grow offspring by chance and compare observed counts with the 3 : 1 and 9 : 3 : 3 : 1 ratios.",
   "subject": "Biology",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,9 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Mendel's contributions — monohybrid and dihybrid crosses",
-    "Adjust values for Mendel's contributions — monohybrid and dihybrid crosses",
-    "Compare settings for Mendel's contributions — monohybrid and dihybrid crosses"
+    "Predict F1 and F2 results of a monohybrid cross (tall × dwarf) with a Punnett square",
+    "Use a test cross to reveal whether a dominant-looking plant is TT or Tt",
+    "Show independent inheritance with the dihybrid RrYy × RrYy cross (9 : 3 : 3 : 1)",
+    "Investigate how the number of offspring counted affects closeness to the 3 : 1 ratio"
   ]
 }

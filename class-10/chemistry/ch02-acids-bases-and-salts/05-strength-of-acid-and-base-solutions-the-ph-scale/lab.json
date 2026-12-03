@@ -1,7 +1,7 @@
 {
   "slug": "strength-of-acid-and-base-solutions-the-ph-scale-c10",
   "title": "Strength of acid and base solutions — the pH scale",
-  "description": "Explore Strength of acid and base solutions — the pH scale through an interactive Class 10 Chemistry model.",
+  "description": "Compare strong and weak acids and bases (HCl, CH3COOH, NaOH, NH4OH) with universal indicator: see how [H+] and [OH-] set pH = -log10[H+], and how dilution moves pH towards 7.",
   "subject": "Chemistry",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,9 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Strength of acid and base solutions — the pH scale",
-    "Adjust values for Strength of acid and base solutions — the pH scale",
-    "Compare settings for Strength of acid and base solutions — the pH scale"
+    "Choose HCl, CH3COOH, water, NH4OH or NaOH and watch the H+ and OH- ions and universal indicator colour",
+    "Change concentration and dilution to see pH change by one unit for every tenfold change in [H+]",
+    "Compare a strong and a weak acid (or base) of the same concentration and explain the difference in pH",
+    "Predict the pH of 0.1 M HCl after tenfold dilution, record trials and plot pH against concentration"
   ]
 }

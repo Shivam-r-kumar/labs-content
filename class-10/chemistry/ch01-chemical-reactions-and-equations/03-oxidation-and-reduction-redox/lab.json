@@ -1,7 +1,7 @@
 {
   "slug": "oxidation-and-reduction-redox-c10",
   "title": "Oxidation and reduction (redox)",
-  "description": "Explore Oxidation and reduction (redox) through an interactive Class 10 Chemistry model.",
+  "description": "Watch oxygen, hydrogen or electrons move in five NCERT redox reactions (Cu + O₂, CuO + H₂, ZnO + C, MnO₂ + HCl, Fe + CuSO₄), identify what is oxidised and reduced, and compute electrons transferred and product mass.",
   "subject": "Chemistry",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,9 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Oxidation and reduction (redox)",
-    "Adjust values for Oxidation and reduction (redox)",
-    "Compare settings for Oxidation and reduction (redox)"
+    "Choose an NCERT reaction and identify the substance oxidised (reducing agent) and reduced (oxidising agent)",
+    "Watch oxygen gain/loss, hydrogen loss/gain or electron transfer in an animated particle view with oxidation numbers",
+    "Vary the amount reacted and reaction progress to see live mole ratios, electrons moved and product mass",
+    "Predict and test how doubling CuO reduced by hydrogen changes the copper formed, recording trials in a table"
   ]
 }

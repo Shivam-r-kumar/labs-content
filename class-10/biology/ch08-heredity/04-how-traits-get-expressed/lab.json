@@ -1,7 +1,7 @@
 {
   "slug": "how-traits-get-expressed-c10",
   "title": "How traits get expressed",
-  "description": "Explore How traits get expressed through an interactive Class 10 Biology model.",
+  "description": "Follow the NCERT chain DNA → enzyme → growth hormone → plant height: choose the two gene copies (T or t) a pea plant inherits and see why one normal copy is enough to make it tall.",
   "subject": "Biology",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,8 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore How traits get expressed",
-    "Adjust values for How traits get expressed",
-    "Compare settings for How traits get expressed"
+    "Choose the gene copy from each parent and watch the enzyme, hormone and height respond",
+    "Change how efficient the altered enzyme is and see how the trait changes",
+    "Record TT, Tt and tt plants to test why tallness is dominant and shortness recessive"
   ]
 }

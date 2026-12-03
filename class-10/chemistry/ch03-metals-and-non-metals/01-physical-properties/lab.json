@@ -1,7 +1,7 @@
 {
   "slug": "physical-properties-c10",
   "title": "Physical properties",
-  "description": "Explore Physical properties through an interactive Class 10 Chemistry model.",
+  "description": "Compare physical properties of metals and non-metals: test electrical and heat conductivity, malleability, lustre and sonority, and discover exceptions such as mercury, sodium, graphite, diamond and iodine.",
   "subject": "Chemistry",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,9 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Physical properties",
-    "Adjust values for Physical properties",
-    "Compare settings for Physical properties"
+    "Light a bulb through metal and non-metal samples and compute current from resistivity",
+    "Watch wax-fixed pins drop as heat travels along rods of different materials",
+    "Hammer samples to compare malleable metals with brittle non-metals",
+    "Predict and record which materials conduct electricity, including the graphite exception"
   ]
 }

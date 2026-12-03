@@ -1,7 +1,7 @@
 {
   "slug": "trophic-levels-and-the-10-per-cent-law-c10",
   "title": "Trophic levels and the 10 per cent law",
-  "description": "Explore Trophic levels and the 10 per cent law through an interactive Class 10 Biology model.",
+  "description": "Trace energy through a food chain: producers trap about 1% of sunlight and only about 10% passes to each higher trophic level, explaining why chains have few levels.",
   "subject": "Biology",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,8 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Trophic levels and the 10 per cent law",
-    "Adjust values for Trophic levels and the 10 per cent law",
-    "Compare settings for Trophic levels and the 10 per cent law"
+    "Change sunlight, transfer efficiency and the food chain to see energy at each trophic level",
+    "Read the energy lost and the energy left for the top consumer using E = E1 x (10/100)^(n-1)",
+    "Predict and record how adding trophic levels or changing efficiency affects energy at the top"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "slug": "sexual-reproduction-in-flowering-plants-c10",
   "title": "Sexual reproduction in flowering plants",
-  "description": "Explore Sexual reproduction in flowering plants through an interactive Class 10 Biology model.",
+  "description": "Follow pollen from anther to stigma, watch the pollen tube grow down the style to an ovule, and see fertilisation turn ovules into seeds and the ovary into a fruit; investigate how pollen load and ovule number decide the number of seeds.",
   "subject": "Biology",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,9 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Sexual reproduction in flowering plants",
-    "Adjust values for Sexual reproduction in flowering plants",
-    "Compare settings for Sexual reproduction in flowering plants"
+    "Trace pollination, pollen tube growth and fertilisation on a labelled flower section",
+    "Change style length and time to see when pollen tubes reach the ovules",
+    "Compare self- and cross-pollination and view the fruit and seeds formed after fertilisation",
+    "Investigate how pollen grains and ovule number limit the seeds in a fruit"
   ]
 }

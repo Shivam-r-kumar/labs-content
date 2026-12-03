@@ -1,7 +1,7 @@
 {
   "slug": "accumulation-of-variation-during-reproduction-c10",
   "title": "Accumulation of variation during reproduction",
-  "description": "Explore Accumulation of variation during reproduction through an interactive Class 10 Biology model.",
+  "description": "Watch one bacterium reproduce over several generations, see DNA-copying errors accumulate as variations, compare asexual and sexual reproduction, and test which variants survive a hot environment.",
   "subject": "Biology",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,9 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Accumulation of variation during reproduction",
-    "Adjust values for Accumulation of variation during reproduction",
-    "Compare settings for Accumulation of variation during reproduction"
+    "Trace how small DNA-copying errors in each division accumulate over generations (asexual reproduction)",
+    "Compare the number of distinct variants produced by asexual and sexual reproduction",
+    "Switch on a heat stress to see how variation helps some individuals survive",
+    "Record trials and relate generations, error rate and mode to the diversity produced"
   ]
 }

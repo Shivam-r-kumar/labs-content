@@ -1,7 +1,7 @@
 {
   "slug": "do-organisms-create-exact-copies-dna-copying-and-variation-c10",
   "title": "Do organisms create exact copies — DNA copying and variation",
-  "description": "Explore Do organisms create exact copies — DNA copying and variation through an interactive Class 10 Biology model.",
+  "description": "Watch DNA being copied base by base before cell division, set the copying error rate and number of generations, and see how small copying errors (and sexual reproduction) create variation instead of exact copies.",
   "subject": "Biology",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,9 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Do organisms create exact copies — DNA copying and variation",
-    "Adjust values for Do organisms create exact copies — DNA copying and variation",
-    "Compare settings for Do organisms create exact copies — DNA copying and variation"
+    "Watch a 40-base DNA strand being copied and spot copying errors in the daughter strand",
+    "Change the copying error rate and generations to compute the expected share of exact copies, (1 − p)^(40n)",
+    "Compare asexual and sexual reproduction to see which produces more variation",
+    "Record trials and graph how the share of exact copies falls with each generation"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "slug": "extraction-enrichment-of-ores-reduction-refining-c10",
   "title": "Extraction — enrichment of ores, reduction, refining",
-  "description": "Explore Extraction — enrichment of ores, reduction, refining through an interactive Class 10 Chemistry model.",
+  "description": "Follow an ore to a pure metal: enrich it to remove gangue, roast or calcine it to an oxide, reduce it by heating, carbon or electrolysis according to reactivity, and purify it by electrolytic refining while calculating the metal obtained.",
   "subject": "Chemistry",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,9 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Extraction — enrichment of ores, reduction, refining",
-    "Adjust values for Extraction — enrichment of ores, reduction, refining",
-    "Compare settings for Extraction — enrichment of ores, reduction, refining"
+    "Choose ores of Na, Al, Zn, Fe, Cu and Hg and see which reduction method their reactivity needs",
+    "Step through enrichment, roasting, reduction and electrolytic refining with balanced equations",
+    "Change ore mass, grade and enrichment recovery to calculate gangue removed and metal obtained",
+    "Predict and test how ore grade affects the mass of metal extracted"
   ]
 }

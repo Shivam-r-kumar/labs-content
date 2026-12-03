@@ -1,7 +1,7 @@
 {
   "slug": "chains-branches-and-rings-c10",
   "title": "Chains, branches and rings",
-  "description": "Explore Chains, branches and rings through an interactive Class 10 Chemistry model.",
+  "description": "Build hydrocarbons with 1-8 carbon atoms as straight chains, branched chains or rings, with single, double or triple C-C bonds, and see the structural formula, molecular formula, covalent bond count and saturation update live.",
   "subject": "Chemistry",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,9 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Chains, branches and rings",
-    "Adjust values for Chains, branches and rings",
-    "Compare settings for Chains, branches and rings"
+    "Build straight-chain alkanes from methane to octane and count C-C and C-H covalent bonds",
+    "Add a methyl branch to discover structural isomers such as butane and 2-methylpropane (C4H10)",
+    "Close the chain into a ring or add C=C / C≡C bonds to compare saturated and unsaturated formulae",
+    "Investigate how hexane, 2-methylpentane and cyclohexane differ in hydrogen count"
   ]
 }

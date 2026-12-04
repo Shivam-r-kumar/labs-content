@@ -1,15 +1,15 @@
 {
-  "slug": "constant-acceleration-in-a-plane-c11",
-  "title": "Motion in a Plane with Constant Acceleration",
+  "slug": "motion-in-a-plane-with-constant-acceleration-c11",
+  "title": "Motion in a plane with constant acceleration",
   "description": "Follow a particle whose acceleration vector is constant and calculate its position and velocity at any time.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
     "book": "Physics Part I",
-    "chapterNo": 4,
+    "chapterNo": 3,
     "chapter": "Motion in a Plane",
     "topicNo": 7,
-    "topic": "Motion in a Plane with Constant Acceleration"
+    "topic": "Motion in a plane with constant acceleration"
   },
   "simulation": {
     "folder": "simulation",

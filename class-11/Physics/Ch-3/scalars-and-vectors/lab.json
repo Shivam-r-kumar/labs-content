@@ -1,15 +1,15 @@
 {
   "slug": "scalars-and-vectors-c11",
-  "title": "Scalars and Vectors",
+  "title": "Scalars and vectors",
   "description": "Classify physical quantities by whether magnitude alone describes them or whether both magnitude and direction are needed.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
     "book": "Physics Part I",
-    "chapterNo": 4,
+    "chapterNo": 3,
     "chapter": "Motion in a Plane",
     "topicNo": 1,
-    "topic": "Scalars and Vectors"
+    "topic": "Scalars and vectors"
   },
   "simulation": {
     "folder": "simulation",

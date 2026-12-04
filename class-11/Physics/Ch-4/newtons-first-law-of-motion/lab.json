@@ -1,15 +1,15 @@
 {
-  "slug": "newtons-first-law-of-motion-c11",
-  "title": "Newton's First Law of Motion",
+  "slug": "newton-s-first-law-of-motion-c11",
+  "title": "Newton's first law of motion",
   "description": "Balance opposing forces and see that zero resultant force means zero acceleration, while velocity can remain non-zero.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
-    "book": "Physics Part I & II",
+    "book": "Physics Part I",
     "chapterNo": 4,
     "chapter": "Laws of Motion",
     "topicNo": 3,
-    "topic": "Newton's First Law of Motion"
+    "topic": "Newton's first law of motion"
   },
   "simulation": {
     "folder": "simulation",

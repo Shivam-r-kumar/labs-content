@@ -1,15 +1,15 @@
 {
-  "slug": "aristotles-fallacy-c11",
-  "title": "Aristotle's Fallacy",
+  "slug": "aristotle-s-fallacy-c11",
+  "title": "Aristotle's fallacy",
   "description": "Test the idea that a continuing force is needed to keep an object moving. After a brief push, compare motion on surfaces with different friction.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
-    "book": "Physics Part I & II",
+    "book": "Physics Part I",
     "chapterNo": 4,
     "chapter": "Laws of Motion",
     "topicNo": 1,
-    "topic": "Aristotle's Fallacy"
+    "topic": "Aristotle's fallacy"
   },
   "simulation": {
     "folder": "simulation",

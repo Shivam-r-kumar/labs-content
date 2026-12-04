@@ -1,15 +1,15 @@
 {
-  "slug": "international-system-of-units-si-c11",
-  "title": "The International System of Units (SI)",
+  "slug": "the-international-system-of-units-si-c11",
+  "title": "The international system of units (SI)",
   "description": "Explore the internationally agreed SI base units, prefixes, and derived units, and choose sensible units for measured quantities.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
     "book": "Physics Part I",
     "chapterNo": 1,
-    "chapter": "Units and Measurements",
+    "chapter": "Units and Measurement",
     "topicNo": 2,
-    "topic": "The International System of Units (SI)"
+    "topic": "The international system of units (SI)"
   },
   "simulation": {
     "folder": "simulation",

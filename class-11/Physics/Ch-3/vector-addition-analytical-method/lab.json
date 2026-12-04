@@ -1,15 +1,15 @@
 {
   "slug": "vector-addition-analytical-method-c11",
-  "title": "Vector Addition — Analytical Method",
+  "title": "Vector addition — analytical method",
   "description": "Add vector components algebraically, then calculate the resultant magnitude and direction.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
     "book": "Physics Part I",
-    "chapterNo": 4,
+    "chapterNo": 3,
     "chapter": "Motion in a Plane",
     "topicNo": 5,
-    "topic": "Vector Addition — Analytical Method"
+    "topic": "Vector addition — analytical method"
   },
   "simulation": {
     "folder": "simulation",

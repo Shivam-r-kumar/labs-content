@@ -1,15 +1,15 @@
 {
   "slug": "motion-in-a-plane-c11",
-  "title": "Motion in a Plane",
+  "title": "Motion in a plane",
   "description": "Describe two-dimensional motion with position and velocity components along perpendicular axes.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
     "book": "Physics Part I",
-    "chapterNo": 4,
+    "chapterNo": 3,
     "chapter": "Motion in a Plane",
     "topicNo": 6,
-    "topic": "Motion in a Plane"
+    "topic": "Motion in a plane"
   },
   "simulation": {
     "folder": "simulation",

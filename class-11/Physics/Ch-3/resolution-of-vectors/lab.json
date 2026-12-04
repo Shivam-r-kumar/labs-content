@@ -1,15 +1,15 @@
 {
   "slug": "resolution-of-vectors-c11",
-  "title": "Resolution of Vectors",
+  "title": "Resolution of vectors",
   "description": "Resolve a vector into perpendicular components and reconstruct the original vector from those components.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
     "book": "Physics Part I",
-    "chapterNo": 4,
+    "chapterNo": 3,
     "chapter": "Motion in a Plane",
     "topicNo": 4,
-    "topic": "Resolution of Vectors"
+    "topic": "Resolution of vectors"
   },
   "simulation": {
     "folder": "simulation",

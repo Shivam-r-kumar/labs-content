@@ -1,15 +1,15 @@
 {
-  "slug": "law-of-inertia-c11",
-  "title": "The Law of Inertia",
+  "slug": "the-law-of-inertia-c11",
+  "title": "The law of inertia",
   "description": "Explore how mass measures resistance to a change in motion. With zero net force, an object at rest stays at rest and a moving object keeps its velocity.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
-    "book": "Physics Part I & II",
+    "book": "Physics Part I",
     "chapterNo": 4,
     "chapter": "Laws of Motion",
     "topicNo": 2,
-    "topic": "The Law of Inertia"
+    "topic": "The law of inertia"
   },
   "simulation": {
     "folder": "simulation",

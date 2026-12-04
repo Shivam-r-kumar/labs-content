@@ -1,15 +1,15 @@
 {
-  "slug": "dimensional-formulae-and-equations-c11",
-  "title": "Dimensional Formulae and Dimensional Equations",
+  "slug": "dimensional-formulae-and-dimensional-equations-c11",
+  "title": "Dimensional formulae and dimensional equations",
   "description": "Translate physical quantities into dimensional formulae and use dimensional equations to make their structure clear.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
     "book": "Physics Part I",
     "chapterNo": 1,
-    "chapter": "Units and Measurements",
+    "chapter": "Units and Measurement",
     "topicNo": 5,
-    "topic": "Dimensional Formulae and Dimensional Equations"
+    "topic": "Dimensional formulae and dimensional equations"
   },
   "simulation": {
     "folder": "simulation",

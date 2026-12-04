@@ -1,15 +1,15 @@
 {
   "slug": "uniform-circular-motion-c11",
-  "title": "Uniform Circular Motion",
+  "title": "Uniform circular motion",
   "description": "Follow motion at constant speed around a circle and compare velocity, angular speed, and centripetal acceleration.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
     "book": "Physics Part I",
-    "chapterNo": 4,
+    "chapterNo": 3,
     "chapter": "Motion in a Plane",
     "topicNo": 9,
-    "topic": "Uniform Circular Motion"
+    "topic": "Uniform circular motion"
   },
   "simulation": {
     "folder": "simulation",

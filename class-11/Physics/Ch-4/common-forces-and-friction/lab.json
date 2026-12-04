@@ -1,15 +1,15 @@
 {
-  "slug": "common-forces-and-friction-c11",
-  "title": "Common Forces in Mechanics: Friction",
+  "slug": "common-forces-in-mechanics-friction-c11",
+  "title": "Common forces in mechanics, friction",
   "description": "Compare an applied force with the available friction on a level surface to determine whether a block stays at rest or accelerates.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
-    "book": "Physics Part I & II",
+    "book": "Physics Part I",
     "chapterNo": 4,
     "chapter": "Laws of Motion",
     "topicNo": 9,
-    "topic": "Common Forces in Mechanics: Friction"
+    "topic": "Common forces in mechanics, friction"
   },
   "simulation": {
     "folder": "simulation",

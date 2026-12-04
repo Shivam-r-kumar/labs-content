@@ -1,15 +1,15 @@
 {
   "slug": "relative-velocity-c11",
-  "title": "Relative Velocity",
+  "title": "Relative velocity",
   "description": "Choose signed velocities for two objects and observe their motion from the ground and from one another’s reference frames.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
     "book": "Physics Part I",
-    "chapterNo": 3,
+    "chapterNo": 2,
     "chapter": "Motion in a Straight Line",
-    "topicNo": 3,
-    "topic": "Relative Velocity"
+    "topicNo": 5,
+    "topic": "Relative velocity"
   },
   "simulation": {
     "folder": "simulation",

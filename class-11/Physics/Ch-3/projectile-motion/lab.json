@@ -1,15 +1,15 @@
 {
   "slug": "projectile-motion-c11",
-  "title": "Projectile Motion",
+  "title": "Projectile motion",
   "description": "Explore ideal projectile motion with constant downward gravity and no air resistance.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
     "book": "Physics Part I",
-    "chapterNo": 4,
+    "chapterNo": 3,
     "chapter": "Motion in a Plane",
     "topicNo": 8,
-    "topic": "Projectile Motion"
+    "topic": "Projectile motion"
   },
   "simulation": {
     "folder": "simulation",

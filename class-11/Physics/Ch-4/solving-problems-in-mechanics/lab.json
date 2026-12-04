@@ -1,15 +1,15 @@
 {
   "slug": "solving-problems-in-mechanics-c11",
-  "title": "Solving Problems in Mechanics",
+  "title": "Solving problems in mechanics",
   "description": "Build a free-body model of a block pulled at an angle. Resolve the applied force, calculate the normal force and friction, then find acceleration.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
-    "book": "Physics Part I & II",
+    "book": "Physics Part I",
     "chapterNo": 4,
     "chapter": "Laws of Motion",
     "topicNo": 11,
-    "topic": "Solving Problems in Mechanics"
+    "topic": "Solving problems in mechanics"
   },
   "simulation": {
     "folder": "simulation",

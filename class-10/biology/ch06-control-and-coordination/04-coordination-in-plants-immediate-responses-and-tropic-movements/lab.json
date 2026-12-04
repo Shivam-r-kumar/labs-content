@@ -1,0 +1,29 @@
+{
+  "slug": "coordination-in-plants-immediate-responses-and-tropic-movements-c10",
+  "title": "Coordination in plants — immediate responses and tropic movements",
+  "description": "Explore Coordination in plants — immediate responses and tropic movements through an interactive Class 10 Biology model.",
+  "subject": "Biology",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 6,
+    "chapter": "Control and Coordination",
+    "topicNo": 4,
+    "topic": "Coordination in plants — immediate responses and tropic movements"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Coordination in plants — immediate responses and tropic movements Explorer",
+    "description": "Demonstrate your understanding of Coordination in plants — immediate responses and tropic movements.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Coordination in plants — immediate responses and tropic movements",
+    "Adjust values for Coordination in plants — immediate responses and tropic movements",
+    "Compare settings for Coordination in plants — immediate responses and tropic movements"
+  ]
+}

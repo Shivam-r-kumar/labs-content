@@ -1,0 +1,29 @@
+{
+  "slug": "extraction-enrichment-of-ores-reduction-refining-c10",
+  "title": "Extraction — enrichment of ores, reduction, refining",
+  "description": "Explore Extraction — enrichment of ores, reduction, refining through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 3,
+    "chapter": "Metals and Non-metals",
+    "topicNo": 6,
+    "topic": "Extraction — enrichment of ores, reduction, refining"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Extraction — enrichment of ores, reduction, refining Explorer",
+    "description": "Demonstrate your understanding of Extraction — enrichment of ores, reduction, refining.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Extraction — enrichment of ores, reduction, refining",
+    "Adjust values for Extraction — enrichment of ores, reduction, refining",
+    "Compare settings for Extraction — enrichment of ores, reduction, refining"
+  ]
+}

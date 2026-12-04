@@ -1,0 +1,29 @@
+{
+  "slug": "sex-determination-c10",
+  "title": "Sex determination",
+  "description": "Explore Sex determination through an interactive Class 10 Biology model.",
+  "subject": "Biology",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 8,
+    "chapter": "Heredity",
+    "topicNo": 5,
+    "topic": "Sex determination"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Sex determination Explorer",
+    "description": "Demonstrate your understanding of Sex determination.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Sex determination",
+    "Adjust values for Sex determination",
+    "Compare settings for Sex determination"
+  ]
+}

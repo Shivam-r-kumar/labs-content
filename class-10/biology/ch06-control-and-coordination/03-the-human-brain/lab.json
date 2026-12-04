@@ -1,0 +1,29 @@
+{
+  "slug": "the-human-brain-c10",
+  "title": "The human brain",
+  "description": "Explore The human brain through an interactive Class 10 Biology model.",
+  "subject": "Biology",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 6,
+    "chapter": "Control and Coordination",
+    "topicNo": 3,
+    "topic": "The human brain"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "The human brain Explorer",
+    "description": "Demonstrate your understanding of The human brain.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore The human brain",
+    "Adjust values for The human brain",
+    "Compare settings for The human brain"
+  ]
+}

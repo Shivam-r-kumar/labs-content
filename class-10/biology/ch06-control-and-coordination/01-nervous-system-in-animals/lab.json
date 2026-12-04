@@ -1,0 +1,29 @@
+{
+  "slug": "nervous-system-in-animals-c10",
+  "title": "Nervous system in animals",
+  "description": "Explore Nervous system in animals through an interactive Class 10 Biology model.",
+  "subject": "Biology",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 6,
+    "chapter": "Control and Coordination",
+    "topicNo": 1,
+    "topic": "Nervous system in animals"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Nervous system in animals Explorer",
+    "description": "Demonstrate your understanding of Nervous system in animals.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Nervous system in animals",
+    "Adjust values for Nervous system in animals",
+    "Compare settings for Nervous system in animals"
+  ]
+}

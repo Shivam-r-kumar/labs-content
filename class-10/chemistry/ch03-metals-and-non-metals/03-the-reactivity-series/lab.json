@@ -1,0 +1,29 @@
+{
+  "slug": "the-reactivity-series-c10",
+  "title": "The reactivity series",
+  "description": "Explore The reactivity series through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 3,
+    "chapter": "Metals and Non-metals",
+    "topicNo": 3,
+    "topic": "The reactivity series"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "The reactivity series Explorer",
+    "description": "Demonstrate your understanding of The reactivity series.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore The reactivity series",
+    "Adjust values for The reactivity series",
+    "Compare settings for The reactivity series"
+  ]
+}

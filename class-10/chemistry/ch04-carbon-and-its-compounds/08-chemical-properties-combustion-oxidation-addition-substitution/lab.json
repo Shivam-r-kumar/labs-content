@@ -1,0 +1,29 @@
+{
+  "slug": "chemical-properties-combustion-oxidation-addition-substitution-c10",
+  "title": "Chemical properties — combustion, oxidation, addition, substitution",
+  "description": "Explore Chemical properties — combustion, oxidation, addition, substitution through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 4,
+    "chapter": "Carbon and its Compounds",
+    "topicNo": 8,
+    "topic": "Chemical properties — combustion, oxidation, addition, substitution"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Chemical properties — combustion, oxidation, addition, substitution Explorer",
+    "description": "Demonstrate your understanding of Chemical properties — combustion, oxidation, addition, substitution.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Chemical properties — combustion, oxidation, addition, substitution",
+    "Adjust values for Chemical properties — combustion, oxidation, addition, substitution",
+    "Compare settings for Chemical properties — combustion, oxidation, addition, substitution"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "asexual-reproduction-fission-fragmentation-regeneration-budding-vegetative-propagation-spore-formation-c10",
+  "title": "Asexual reproduction — fission, fragmentation, regeneration, budding, vegetative propagation, spore formation",
+  "description": "Explore Asexual reproduction — fission, fragmentation, regeneration, budding, vegetative propagation, spore formation through an interactive Class 10 Biology model.",
+  "subject": "Biology",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 7,
+    "chapter": "How do Organisms Reproduce?",
+    "topicNo": 2,
+    "topic": "Asexual reproduction — fission, fragmentation, regeneration, budding, vegetative propagation, spore formation"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Asexual reproduction — fission, fragmentation, regeneration, budding, vegetative propagation, spore formation Explorer",
+    "description": "Demonstrate your understanding of Asexual reproduction — fission, fragmentation, regeneration, budding, vegetative propagation, spore formation.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Asexual reproduction — fission, fragmentation, regeneration, budding, vegetative propagation, spore formation",
+    "Adjust values for Asexual reproduction — fission, fragmentation, regeneration, budding, vegetative propagation, spore formation",
+    "Compare settings for Asexual reproduction — fission, fragmentation, regeneration, budding, vegetative propagation, spore formation"
+  ]
+}

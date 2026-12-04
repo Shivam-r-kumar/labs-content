@@ -1,0 +1,29 @@
+{
+  "slug": "chemical-equations-writing-and-balancing-c10",
+  "title": "Chemical equations — writing and balancing",
+  "description": "Explore Chemical equations — writing and balancing through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 1,
+    "chapter": "Chemical Reactions and Equations",
+    "topicNo": 1,
+    "topic": "Chemical equations — writing and balancing"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Chemical equations — writing and balancing Explorer",
+    "description": "Demonstrate your understanding of Chemical equations — writing and balancing.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Chemical equations — writing and balancing",
+    "Adjust values for Chemical equations — writing and balancing",
+    "Compare settings for Chemical equations — writing and balancing"
+  ]
+}

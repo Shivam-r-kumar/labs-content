@@ -1,0 +1,29 @@
+{
+  "slug": "oxidation-and-reduction-redox-c10",
+  "title": "Oxidation and reduction (redox)",
+  "description": "Explore Oxidation and reduction (redox) through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 1,
+    "chapter": "Chemical Reactions and Equations",
+    "topicNo": 3,
+    "topic": "Oxidation and reduction (redox)"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Oxidation and reduction (redox) Explorer",
+    "description": "Demonstrate your understanding of Oxidation and reduction (redox).",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Oxidation and reduction (redox)",
+    "Adjust values for Oxidation and reduction (redox)",
+    "Compare settings for Oxidation and reduction (redox)"
+  ]
+}

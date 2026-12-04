@@ -1,0 +1,29 @@
+{
+  "slug": "strength-of-acid-and-base-solutions-the-ph-scale-c10",
+  "title": "Strength of acid and base solutions — the pH scale",
+  "description": "Explore Strength of acid and base solutions — the pH scale through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 2,
+    "chapter": "Acids, Bases and Salts",
+    "topicNo": 5,
+    "topic": "Strength of acid and base solutions — the pH scale"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Strength of acid and base solutions — the pH scale Explorer",
+    "description": "Demonstrate your understanding of Strength of acid and base solutions — the pH scale.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Strength of acid and base solutions — the pH scale",
+    "Adjust values for Strength of acid and base solutions — the pH scale",
+    "Compare settings for Strength of acid and base solutions — the pH scale"
+  ]
+}

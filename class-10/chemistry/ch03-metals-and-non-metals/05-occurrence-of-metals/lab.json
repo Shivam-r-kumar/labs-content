@@ -1,0 +1,29 @@
+{
+  "slug": "occurrence-of-metals-c10",
+  "title": "Occurrence of metals",
+  "description": "Explore Occurrence of metals through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 3,
+    "chapter": "Metals and Non-metals",
+    "topicNo": 5,
+    "topic": "Occurrence of metals"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Occurrence of metals Explorer",
+    "description": "Demonstrate your understanding of Occurrence of metals.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Occurrence of metals",
+    "Adjust values for Occurrence of metals",
+    "Compare settings for Occurrence of metals"
+  ]
+}

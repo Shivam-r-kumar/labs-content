@@ -1,0 +1,29 @@
+{
+  "slug": "mendel-s-contributions-monohybrid-and-dihybrid-crosses-c10",
+  "title": "Mendel's contributions — monohybrid and dihybrid crosses",
+  "description": "Explore Mendel's contributions — monohybrid and dihybrid crosses through an interactive Class 10 Biology model.",
+  "subject": "Biology",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 8,
+    "chapter": "Heredity",
+    "topicNo": 3,
+    "topic": "Mendel's contributions — monohybrid and dihybrid crosses"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Mendel's contributions — monohybrid and dihybrid crosses Explorer",
+    "description": "Demonstrate your understanding of Mendel's contributions — monohybrid and dihybrid crosses.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Mendel's contributions — monohybrid and dihybrid crosses",
+    "Adjust values for Mendel's contributions — monohybrid and dihybrid crosses",
+    "Compare settings for Mendel's contributions — monohybrid and dihybrid crosses"
+  ]
+}

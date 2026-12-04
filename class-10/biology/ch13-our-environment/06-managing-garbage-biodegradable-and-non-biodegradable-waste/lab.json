@@ -1,0 +1,29 @@
+{
+  "slug": "managing-garbage-biodegradable-and-non-biodegradable-waste-c10",
+  "title": "Managing garbage — biodegradable and non-biodegradable waste",
+  "description": "Explore Managing garbage — biodegradable and non-biodegradable waste through an interactive Class 10 Biology model.",
+  "subject": "Biology",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 13,
+    "chapter": "Our Environment",
+    "topicNo": 6,
+    "topic": "Managing garbage — biodegradable and non-biodegradable waste"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Managing garbage — biodegradable and non-biodegradable waste Explorer",
+    "description": "Demonstrate your understanding of Managing garbage — biodegradable and non-biodegradable waste.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Managing garbage — biodegradable and non-biodegradable waste",
+    "Adjust values for Managing garbage — biodegradable and non-biodegradable waste",
+    "Compare settings for Managing garbage — biodegradable and non-biodegradable waste"
+  ]
+}

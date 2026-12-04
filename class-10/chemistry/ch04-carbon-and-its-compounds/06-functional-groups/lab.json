@@ -1,0 +1,29 @@
+{
+  "slug": "functional-groups-c10",
+  "title": "Functional groups",
+  "description": "Explore Functional groups through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 4,
+    "chapter": "Carbon and its Compounds",
+    "topicNo": 6,
+    "topic": "Functional groups"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Functional groups Explorer",
+    "description": "Demonstrate your understanding of Functional groups.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Functional groups",
+    "Adjust values for Functional groups",
+    "Compare settings for Functional groups"
+  ]
+}

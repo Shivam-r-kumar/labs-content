@@ -1,0 +1,29 @@
+{
+  "slug": "homologous-series-c10",
+  "title": "Homologous series",
+  "description": "Explore Homologous series through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 4,
+    "chapter": "Carbon and its Compounds",
+    "topicNo": 5,
+    "topic": "Homologous series"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Homologous series Explorer",
+    "description": "Demonstrate your understanding of Homologous series.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Homologous series",
+    "Adjust values for Homologous series",
+    "Compare settings for Homologous series"
+  ]
+}

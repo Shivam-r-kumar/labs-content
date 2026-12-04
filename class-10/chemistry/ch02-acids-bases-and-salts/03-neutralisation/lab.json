@@ -1,0 +1,29 @@
+{
+  "slug": "neutralisation-c10",
+  "title": "Neutralisation",
+  "description": "Explore Neutralisation through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 2,
+    "chapter": "Acids, Bases and Salts",
+    "topicNo": 3,
+    "topic": "Neutralisation"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Neutralisation Explorer",
+    "description": "Demonstrate your understanding of Neutralisation.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Neutralisation",
+    "Adjust values for Neutralisation",
+    "Compare settings for Neutralisation"
+  ]
+}

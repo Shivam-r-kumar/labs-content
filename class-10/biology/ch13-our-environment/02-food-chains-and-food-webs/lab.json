@@ -1,0 +1,29 @@
+{
+  "slug": "food-chains-and-food-webs-c10",
+  "title": "Food chains and food webs",
+  "description": "Explore Food chains and food webs through an interactive Class 10 Biology model.",
+  "subject": "Biology",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 13,
+    "chapter": "Our Environment",
+    "topicNo": 2,
+    "topic": "Food chains and food webs"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Food chains and food webs Explorer",
+    "description": "Demonstrate your understanding of Food chains and food webs.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Food chains and food webs",
+    "Adjust values for Food chains and food webs",
+    "Compare settings for Food chains and food webs"
+  ]
+}

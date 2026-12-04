@@ -1,0 +1,29 @@
+{
+  "slug": "ethanol-and-ethanoic-acid-c10",
+  "title": "Ethanol and ethanoic acid",
+  "description": "Explore Ethanol and ethanoic acid through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 4,
+    "chapter": "Carbon and its Compounds",
+    "topicNo": 9,
+    "topic": "Ethanol and ethanoic acid"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Ethanol and ethanoic acid Explorer",
+    "description": "Demonstrate your understanding of Ethanol and ethanoic acid.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Ethanol and ethanoic acid",
+    "Adjust values for Ethanol and ethanoic acid",
+    "Compare settings for Ethanol and ethanoic acid"
+  ]
+}

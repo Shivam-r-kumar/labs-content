@@ -1,0 +1,29 @@
+{
+  "slug": "inherited-traits-c10",
+  "title": "Inherited traits",
+  "description": "Explore Inherited traits through an interactive Class 10 Biology model.",
+  "subject": "Biology",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 8,
+    "chapter": "Heredity",
+    "topicNo": 2,
+    "topic": "Inherited traits"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Inherited traits Explorer",
+    "description": "Demonstrate your understanding of Inherited traits.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Inherited traits",
+    "Adjust values for Inherited traits",
+    "Compare settings for Inherited traits"
+  ]
+}

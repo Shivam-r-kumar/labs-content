@@ -1,0 +1,29 @@
+{
+  "slug": "biological-magnification-c10",
+  "title": "Biological magnification",
+  "description": "Explore Biological magnification through an interactive Class 10 Biology model.",
+  "subject": "Biology",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 13,
+    "chapter": "Our Environment",
+    "topicNo": 4,
+    "topic": "Biological magnification"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Biological magnification Explorer",
+    "description": "Demonstrate your understanding of Biological magnification.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Biological magnification",
+    "Adjust values for Biological magnification",
+    "Compare settings for Biological magnification"
+  ]
+}

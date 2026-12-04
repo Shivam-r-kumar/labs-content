@@ -1,0 +1,29 @@
+{
+  "slug": "water-of-crystallisation-and-plaster-of-paris-c10",
+  "title": "Water of crystallisation and plaster of Paris",
+  "description": "Explore Water of crystallisation and plaster of Paris through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 2,
+    "chapter": "Acids, Bases and Salts",
+    "topicNo": 9,
+    "topic": "Water of crystallisation and plaster of Paris"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Water of crystallisation and plaster of Paris Explorer",
+    "description": "Demonstrate your understanding of Water of crystallisation and plaster of Paris.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Water of crystallisation and plaster of Paris",
+    "Adjust values for Water of crystallisation and plaster of Paris",
+    "Compare settings for Water of crystallisation and plaster of Paris"
+  ]
+}

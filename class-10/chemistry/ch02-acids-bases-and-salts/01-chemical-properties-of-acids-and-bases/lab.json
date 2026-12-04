@@ -1,0 +1,29 @@
+{
+  "slug": "chemical-properties-of-acids-and-bases-c10",
+  "title": "Chemical properties of acids and bases",
+  "description": "Explore Chemical properties of acids and bases through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 2,
+    "chapter": "Acids, Bases and Salts",
+    "topicNo": 1,
+    "topic": "Chemical properties of acids and bases"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Chemical properties of acids and bases Explorer",
+    "description": "Demonstrate your understanding of Chemical properties of acids and bases.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Chemical properties of acids and bases",
+    "Adjust values for Chemical properties of acids and bases",
+    "Compare settings for Chemical properties of acids and bases"
+  ]
+}

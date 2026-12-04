@@ -1,0 +1,29 @@
+{
+  "slug": "hcf-and-lcm-by-prime-factorisation-c10",
+  "title": "HCF and LCM by prime factorisation",
+  "description": "Explore HCF and LCM by prime factorisation through an interactive Class 10 Maths model.",
+  "subject": "Maths",
+  "class": 10,
+  "curriculum": {
+    "book": "Mathematics",
+    "chapterNo": 1,
+    "chapter": "Real Numbers",
+    "topicNo": 2,
+    "topic": "HCF and LCM by prime factorisation"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "HCF and LCM by prime factorisation Explorer",
+    "description": "Demonstrate your understanding of HCF and LCM by prime factorisation.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore HCF and LCM by prime factorisation",
+    "Adjust values for HCF and LCM by prime factorisation",
+    "Compare settings for HCF and LCM by prime factorisation"
+  ]
+}

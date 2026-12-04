@@ -1,0 +1,29 @@
+{
+  "slug": "physical-properties-c10",
+  "title": "Physical properties",
+  "description": "Explore Physical properties through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 3,
+    "chapter": "Metals and Non-metals",
+    "topicNo": 1,
+    "topic": "Physical properties"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Physical properties Explorer",
+    "description": "Demonstrate your understanding of Physical properties.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Physical properties",
+    "Adjust values for Physical properties",
+    "Compare settings for Physical properties"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "salts-family-of-salts-and-their-ph-c10",
+  "title": "Salts — family of salts and their pH",
+  "description": "Explore Salts — family of salts and their pH through an interactive Class 10 Chemistry model.",
+  "subject": "Chemistry",
+  "class": 10,
+  "curriculum": {
+    "book": "Science",
+    "chapterNo": 2,
+    "chapter": "Acids, Bases and Salts",
+    "topicNo": 7,
+    "topic": "Salts — family of salts and their pH"
+  },
+  "simulation": {
+    "folder": "simulation",
+    "entry": "index.html"
+  },
+  "badge": {
+    "name": "Salts — family of salts and their pH Explorer",
+    "description": "Demonstrate your understanding of Salts — family of salts and their pH.",
+    "viewerFolder": "badge",
+    "entry": "index.html"
+  },
+  "activities": [
+    "Explore Salts — family of salts and their pH",
+    "Adjust values for Salts — family of salts and their pH",
+    "Compare settings for Salts — family of salts and their pH"
+  ]
+}

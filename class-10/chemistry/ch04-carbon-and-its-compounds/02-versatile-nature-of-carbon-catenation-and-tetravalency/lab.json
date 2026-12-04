@@ -1,7 +1,7 @@
 {
   "slug": "versatile-nature-of-carbon-catenation-and-tetravalency-c10",
   "title": "Versatile nature of carbon — catenation and tetravalency",
-  "description": "Explore Versatile nature of carbon — catenation and tetravalency through an interactive Class 10 Chemistry model.",
+  "description": "Build hydrocarbons from 1 to 8 carbon atoms as straight chains, branches or rings with single, double or triple bonds, and see how catenation and carbon's tetravalency fix the formula, hydrogen count and number of covalent bonds.",
   "subject": "Chemistry",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,9 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Versatile nature of carbon — catenation and tetravalency",
-    "Adjust values for Versatile nature of carbon — catenation and tetravalency",
-    "Compare settings for Versatile nature of carbon — catenation and tetravalency"
+    "Build carbon chains of increasing length and watch catenation link carbon to carbon",
+    "Check that every carbon forms exactly four covalent bonds and see why impossible structures fail",
+    "Compare alkanes, alkenes, alkynes, branched isomers and rings by formula and hydrogen count",
+    "Record trials to find the general formulae CnH2n+2, CnH2n and CnH2n-2"
   ]
 }

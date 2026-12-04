@@ -1,7 +1,7 @@
 {
   "slug": "acids-and-bases-in-water-c10",
   "title": "Acids and bases in water",
-  "description": "Explore Acids and bases in water through an interactive Class 10 Chemistry model.",
+  "description": "See how acids release H3O+ ions and bases release OH- ions in water: compare strong and weak acids and alkalis, watch a conductivity bulb and pH change with concentration and dilution, and see why dry HCl gas shows no acidic behaviour.",
   "subject": "Chemistry",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,9 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Acids and bases in water",
-    "Adjust values for Acids and bases in water",
-    "Compare settings for Acids and bases in water"
+    "Dissolve HCl, HNO3, H2SO4, acetic acid, NaOH, KOH, Ca(OH)2 or NH4OH in water and identify the ions formed",
+    "Compare H3O+/OH- concentration, pH, litmus and bulb brightness for strong vs weak acids and bases",
+    "Remove the water to see that acids and bases show no ionic behaviour when dry",
+    "Predict and record how 10x, 100x and 1000x dilution changes pH, and plot the results"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "slug": "the-human-brain-c10",
   "title": "The human brain",
-  "description": "Explore The human brain through an interactive Class 10 Biology model.",
+  "description": "Explore a labelled model of the human brain: choose an activity to see whether the cerebrum, hypothalamus, midbrain, cerebellum or medulla controls it, and time the nerve impulse from receptor to brain to effector.",
   "subject": "Biology",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,8 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore The human brain",
-    "Adjust values for The human brain",
-    "Compare settings for The human brain"
+    "Match activities such as thinking, balance, salivation and pupil reflex to the forebrain, midbrain or hindbrain",
+    "Change nerve conduction speed and path length to calculate impulse travel time",
+    "Predict and record which brain part controls each activity, comparing voluntary and involuntary actions"
   ]
 }

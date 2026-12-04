@@ -1,7 +1,7 @@
 {
   "slug": "saturated-and-unsaturated-compounds-c10",
   "title": "Saturated and unsaturated compounds",
-  "description": "Explore Saturated and unsaturated compounds through an interactive Class 10 Chemistry model.",
+  "description": "Build alkanes, alkenes and alkynes (C1 to C6), compare their hydrogen count with CnH2n+2, and tell saturated from unsaturated hydrocarbons using bromine water, combustion and hydrogenation over a nickel catalyst.",
   "subject": "Chemistry",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,9 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Saturated and unsaturated compounds",
-    "Adjust values for Saturated and unsaturated compounds",
-    "Compare settings for Saturated and unsaturated compounds"
+    "Build hydrocarbon chains with a single, double or triple C-C bond and read their formulae",
+    "Test each compound with bromine water and by burning it",
+    "Hydrogenate an alkene or alkyne with H2 over a nickel catalyst to saturate it",
+    "Predict and record which two-carbon hydrocarbons decolourise bromine water"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "slug": "hcf-and-lcm-by-prime-factorisation-c10",
   "title": "HCF and LCM by prime factorisation",
-  "description": "Explore HCF and LCM by prime factorisation through an interactive Class 10 Maths model.",
+  "description": "Build factor trees for two numbers, sort their prime factors into a Venn diagram, find HCF (smallest powers of common primes) and LCM (greatest powers of all primes), and verify HCF × LCM = a × b.",
   "subject": "Maths",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,8 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore HCF and LCM by prime factorisation",
-    "Adjust values for HCF and LCM by prime factorisation",
-    "Compare settings for HCF and LCM by prime factorisation"
+    "Draw factor trees and write each number as a product of prime powers",
+    "Use the Venn diagram of prime factors to find the HCF and LCM",
+    "Record trials to test whether HCF × LCM always equals a × b, including co-prime pairs"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "slug": "managing-garbage-biodegradable-and-non-biodegradable-waste-c10",
   "title": "Managing garbage — biodegradable and non-biodegradable waste",
-  "description": "Explore Managing garbage — biodegradable and non-biodegradable waste through an interactive Class 10 Biology model.",
+  "description": "Bury different wastes in a soil pit and see how decomposers break down biodegradable waste (peels, paper, cotton, wood) while plastics, cans and glass persist; explore how time and moisture affect decomposition.",
   "subject": "Biology",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,8 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Managing garbage — biodegradable and non-biodegradable waste",
-    "Adjust values for Managing garbage — biodegradable and non-biodegradable waste",
-    "Compare settings for Managing garbage — biodegradable and non-biodegradable waste"
+    "Choose a waste item and watch bacteria and fungi decompose it over time",
+    "Change burial time and soil moisture and read the mass remaining from the decay curve",
+    "Compare biodegradable and non-biodegradable items in recorded trials and test your prediction"
   ]
 }

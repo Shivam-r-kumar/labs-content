@@ -1,7 +1,7 @@
 {
   "slug": "biological-magnification-c10",
   "title": "Biological magnification",
-  "description": "Explore Biological magnification through an interactive Class 10 Biology model.",
+  "description": "Follow a non-biodegradable pesticide (DDT) up an aquatic food chain and see its concentration multiply at every trophic level, compared with a biodegradable chemical.",
   "subject": "Biology",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,9 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Biological magnification",
-    "Adjust values for Biological magnification",
-    "Compare settings for Biological magnification"
+    "Watch pesticide build up from water to phytoplankton, zooplankton, fish and a fish-eating bird",
+    "Change the dose, concentration factor and food-chain length and read the concentration at each level",
+    "Compare non-biodegradable and biodegradable chemicals",
+    "Predict and test how adding trophic levels changes the dose in the top consumer"
   ]
 }

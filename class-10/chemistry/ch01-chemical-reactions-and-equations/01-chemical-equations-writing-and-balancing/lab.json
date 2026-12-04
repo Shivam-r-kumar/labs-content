@@ -1,7 +1,7 @@
 {
   "slug": "chemical-equations-writing-and-balancing-c10",
   "title": "Chemical equations — writing and balancing",
-  "description": "Explore Chemical equations — writing and balancing through an interactive Class 10 Chemistry model.",
+  "description": "Balance NCERT Class 10 chemical equations by changing coefficients: see each molecule drawn as atoms, compare atom counts per element on both sides, and check conservation of mass.",
   "subject": "Chemistry",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,8 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Chemical equations — writing and balancing",
-    "Adjust values for Chemical equations — writing and balancing",
-    "Compare settings for Chemical equations — writing and balancing"
+    "Choose a reaction (e.g. Mg + O2, CH4 + O2, heating lead nitrate) and read its skeletal equation with physical states",
+    "Change coefficients until every element has equal atom counts on both sides and reactant mass equals product mass",
+    "Predict and balance Fe + H2O -> Fe3O4 + H2 by hit-and-trial, recording atom counts and masses for each trial"
   ]
 }

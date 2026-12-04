@@ -1,7 +1,7 @@
 {
   "slug": "nervous-system-in-animals-c10",
   "title": "Nervous system in animals",
-  "description": "Explore Nervous system in animals through an interactive Class 10 Biology model.",
+  "description": "Trace a nerve impulse from receptor through sensory neuron, spinal cord or brain and motor neuron to a muscle, and compare the response time of a reflex arc with a voluntary action.",
   "subject": "Biology",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,8 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Nervous system in animals",
-    "Adjust values for Nervous system in animals",
-    "Compare settings for Nervous system in animals"
+    "Follow an animated impulse along a reflex arc and a voluntary pathway for heat, pain and light stimuli",
+    "Change nerve impulse speed and nerve length to see how response time is calculated",
+    "Predict and record trials comparing reflex and voluntary response times"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "slug": "how-our-activities-affect-the-environment-ozone-layer-depletion-c10",
   "title": "How our activities affect the environment — ozone layer depletion",
-  "description": "Explore How our activities affect the environment — ozone layer depletion through an interactive Class 10 Biology model.",
+  "description": "Release CFCs from refrigerants and aerosols, watch chlorine atoms destroy stratospheric ozone, measure the ozone column in Dobson units and the extra UV-B reaching the ground, and investigate how slowly the layer recovers after the Montreal Protocol ban.",
   "subject": "Biology",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,8 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore How our activities affect the environment — ozone layer depletion",
-    "Adjust values for How our activities affect the environment — ozone layer depletion",
-    "Compare settings for How our activities affect the environment — ozone layer depletion"
+    "Change CFC emission rate and years of use to see stratospheric chlorine build up and ozone (DU) fall",
+    "Compare the global average with the Antarctic spring ozone hole and the extra UV-B reaching the ground",
+    "Predict and record how the ozone layer recovers in the decades after CFCs are banned"
   ]
 }

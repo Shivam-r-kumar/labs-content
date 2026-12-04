@@ -1,7 +1,7 @@
 {
   "slug": "plant-hormones-c10",
   "title": "Plant hormones",
-  "description": "Explore Plant hormones through an interactive Class 10 Biology model.",
+  "description": "See how auxin made at the shoot tip moves to the shaded side, making cells there grow longer so the shoot bends towards light, and compare the effects of gibberellin, cytokinin and abscisic acid.",
   "subject": "Biology",
   "class": 10,
   "curriculum": {
@@ -22,8 +22,8 @@
     "entry": "index.html"
   },
   "activities": [
-    "Explore Plant hormones",
-    "Adjust values for Plant hormones",
-    "Compare settings for Plant hormones"
+    "Change light direction and intensity to watch auxin move to the shaded side and the shoot bend towards light",
+    "Remove the shoot tip or apply gibberellin, cytokinin or abscisic acid and compare growth and bending",
+    "Predict and record bending angles with and without the shoot tip to show auxin comes from the tip"
   ]
 }

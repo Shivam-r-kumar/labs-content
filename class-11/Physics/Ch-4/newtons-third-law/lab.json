@@ -1,15 +1,15 @@
 {
-  "slug": "newtons-third-law-c11",
-  "title": "Newton's Third Law",
+  "slug": "newton-s-third-law-c11",
+  "title": "Newton's third law",
   "description": "Two interacting bodies exert equal and opposite forces on one another. Their accelerations can differ because their masses differ.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
-    "book": "Physics Part I & II",
+    "book": "Physics Part I",
     "chapterNo": 4,
     "chapter": "Laws of Motion",
     "topicNo": 5,
-    "topic": "Newton's Third Law"
+    "topic": "Newton's third law"
   },
   "simulation": {
     "folder": "simulation",

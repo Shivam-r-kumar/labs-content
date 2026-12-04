@@ -1,15 +1,15 @@
 {
-  "slug": "position-time-and-velocity-time-graphs-c11",
-  "title": "Position–Time and Velocity–Time Graphs",
+  "slug": "positiontime-and-velocitytime-graphs-c11",
+  "title": "Position–time and velocity–time graphs",
   "description": "Connect the shape and slope of position–time and velocity–time graphs to an object’s velocity, acceleration, and displacement.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
     "book": "Physics Part I",
-    "chapterNo": 3,
+    "chapterNo": 2,
     "chapter": "Motion in a Straight Line",
-    "topicNo": 3,
-    "topic": "Position–Time and Velocity–Time Graphs"
+    "topicNo": 4,
+    "topic": "Position–time and velocity–time graphs"
   },
   "simulation": {
     "folder": "simulation",

@@ -1,15 +1,15 @@
 {
   "slug": "multiplication-of-vectors-by-real-numbers-c11",
-  "title": "Multiplication of Vectors by Real Numbers",
+  "title": "Multiplication of vectors by real numbers",
   "description": "Scale a vector by a real number. A positive factor changes its magnitude; a negative factor also reverses its direction.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
     "book": "Physics Part I",
-    "chapterNo": 4,
+    "chapterNo": 3,
     "chapter": "Motion in a Plane",
     "topicNo": 2,
-    "topic": "Multiplication of Vectors by Real Numbers"
+    "topic": "Multiplication of vectors by real numbers"
   },
   "simulation": {
     "folder": "simulation",

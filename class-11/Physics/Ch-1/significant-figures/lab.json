@@ -1,15 +1,15 @@
 {
   "slug": "significant-figures-c11",
-  "title": "Significant Figures",
+  "title": "Significant figures",
   "description": "Count significant figures, round measurements correctly, and see how reported precision depends on the measurement.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
     "book": "Physics Part I",
     "chapterNo": 1,
-    "chapter": "Units and Measurements",
+    "chapter": "Units and Measurement",
     "topicNo": 3,
-    "topic": "Significant Figures"
+    "topic": "Significant figures"
   },
   "simulation": {
     "folder": "simulation",

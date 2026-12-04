@@ -130,7 +130,7 @@
     ctx.strokeStyle = p.color ? 'rgba(120,80,10,.35)' : p.text; ctx.lineWidth = 3;
     for (var r = C * 0.25; r < C * 0.97; r += 26) { ctx.beginPath(); ctx.arc(C, C, r, 0, Math.PI * 2); ctx.stroke(); }
     arcText(ctx, 'LABS BY CARAWIN', C * 0.84, -Math.PI / 2, true, '800 62px "Segoe UI", Arial, sans-serif', p.text);
-    arcText(ctx, 'CHAPTER 1  TOPIC 1', C * 0.84, Math.PI / 2, false, '800 50px "Segoe UI", Arial, sans-serif', p.text);
+    arcText(ctx, 'MOTION IN A PLANE TOPIC 7', C * 0.84, Math.PI / 2, false, '800 50px "Segoe UI", Arial, sans-serif', p.text);
     var R = C * 0.62;
     if (p.color) {
       var eg = ctx.createRadialGradient(C, C - R * 0.4, R * 0.1, C, C, R);

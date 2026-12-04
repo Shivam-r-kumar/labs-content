@@ -1,15 +1,15 @@
 {
   "slug": "conservation-of-momentum-c11",
-  "title": "Conservation of Momentum",
+  "title": "Conservation of momentum",
   "description": "Model a one-dimensional collision and compare total momentum before and after for different coefficients of restitution.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
-    "book": "Physics Part I & II",
+    "book": "Physics Part I",
     "chapterNo": 4,
     "chapter": "Laws of Motion",
     "topicNo": 7,
-    "topic": "Conservation of Momentum"
+    "topic": "Conservation of momentum"
   },
   "simulation": {
     "folder": "simulation",

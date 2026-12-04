@@ -1,15 +1,15 @@
 {
-  "slug": "dimensional-analysis-and-applications-c11",
-  "title": "Dimensional Analysis and Its Applications",
+  "slug": "dimensional-analysis-and-its-applications-c11",
+  "title": "Dimensional analysis and its applications",
   "description": "Use dimensional homogeneity to check equations, derive relations up to dimensionless constants, and convert units between systems.",
   "subject": "Physics",
   "class": 11,
   "curriculum": {
     "book": "Physics Part I",
     "chapterNo": 1,
-    "chapter": "Units and Measurements",
+    "chapter": "Units and Measurement",
     "topicNo": 6,
-    "topic": "Dimensional Analysis and Its Applications"
+    "topic": "Dimensional analysis and its applications"
   },
   "simulation": {
     "folder": "simulation",

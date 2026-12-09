@@ -1,0 +1,232 @@
+/* Levels of organisation: cell -> tissue -> organ -> organ system -> organism, built in code with three.js. */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var LV = ['Cell', 'Tissue', 'Organ', 'Organ system', 'Organism'];
+  var D = {
+    dig: [
+      { ex: 'Smooth muscle cell', of: 'Cell membrane, cytoplasm, nucleus', sz: '≈ 0.2 mm long', job: 'Contracts (shortens) to squeeze' },
+      { ex: 'Smooth muscle tissue', of: 'Many similar muscle cells', sz: 'A few mm thick', job: 'Cells contract together to churn food' },
+      { ex: 'Stomach', of: 'Muscle, lining (epithelial), nerve and blood tissues', sz: '≈ 25 cm long', job: 'Stores and churns food, starts digesting protein' },
+      { ex: 'Digestive system', of: 'Mouth, oesophagus, stomach, liver, intestines…', sz: '≈ 9 m long tube', job: 'Breaks food down and absorbs nutrients' },
+      { ex: 'Human being', of: 'Digestive, circulatory, respiratory, nervous… systems', sz: '≈ 1.5 m tall', job: 'All systems work together to keep the body alive' }
+    ],
+    circ: [
+      { ex: 'Heart (cardiac) muscle cell', of: 'Cell membrane, cytoplasm, nucleus', sz: '≈ 0.1 mm long', job: 'Contracts again and again without tiring' },
+      { ex: 'Cardiac muscle tissue', of: 'Many branched, joined heart muscle cells', sz: 'Forms the heart wall', job: 'Cells contract together to pump' },
+      { ex: 'Heart', of: 'Cardiac muscle, lining, valves, nerve and blood tissues', sz: 'About the size of a fist', job: 'Pumps blood about 70 times a minute' },
+      { ex: 'Circulatory system', of: 'Heart, arteries, veins, capillaries, blood', sz: 'Vessels ≈ 100 000 km in total', job: 'Carries oxygen and food to every cell' },
+      { ex: 'Human being', of: 'Circulatory, digestive, respiratory, nervous… systems', sz: '≈ 1.5 m tall', job: 'All systems work together to keep the body alive' }
+    ]
+  };
+  var ITEMS = [['Nerve cell (neuron)', 1], ['Red blood cell', 1], ['Muscle cell', 1], ['Skin cell', 1], ['Blood', 2], ['Bone', 2], ['Muscle', 2], ['Nervous tissue', 2], ['Heart', 3], ['Brain', 3], ['Stomach', 3], ['Lungs', 3], ['Kidney', 3], ['Digestive system', 4], ['Nervous system', 4], ['Respiratory system', 4], ['Skeletal system', 4], ['Human being', 5], ['Dog', 5], ['Mango tree', 5]];
+
+  function tab() { return $('investigate').hidden ? 'explore' : 'investigate'; }
+  function level() { return tab() === 'explore' ? +$('lvl').value : +$('guess').value; }
+  function chain() { return tab() === 'explore' ? $('chain').value : 'dig'; }
+  $('ladder').innerHTML = LV.map(function (n, i) { return '<button data-l="' + (i + 1) + '">' + n + '</button>'; }).join('');
+  $('ladder').addEventListener('click', function (e) { var b = e.target.closest('[data-l]'); if (b) { $('lvl').value = b.dataset.l; update(); } });
+  function update() {
+    var l = +$('lvl').value, d = D[$('chain').value][l - 1];
+    $('lvlout').textContent = l + ' · ' + LV[l - 1];
+    Array.prototype.forEach.call($('ladder').children, function (b, i) { b.classList.toggle('on', i === l - 1); });
+    $('r1').textContent = l + ' of 5 — ' + LV[l - 1]; $('r2').textContent = d.of; $('r3').textContent = d.ex; $('r4').textContent = d.sz; $('state').textContent = d.job;
+    $('equation').textContent = LV.map(function (n, i) { return i === l - 1 ? '[' + n + ']' : n; }).join(' → ');
+    var ins = [
+      'The <strong>cell</strong> is the basic unit of life. Every part of the body is built from cells, but each type of cell has a shape suited to its job.',
+      'A <strong>tissue</strong> is a group of <strong>similar cells</strong> doing the same job. Muscle cells together can contract with much more force than one cell.',
+      'An <strong>organ</strong> is made of <strong>different tissues</strong> working together. The ' + (l && $('chain').value === 'dig' ? 'stomach' : 'heart') + ' has muscle, lining, nerve and blood tissue.',
+      'An <strong>organ system</strong> is a group of <strong>organs</strong> that work together for one main job. No single organ can do the whole job alone.',
+      'The <strong>organism</strong> is the whole living thing. Its organ systems depend on each other: e.g. the blood carries the food that the digestive system absorbs.'
+    ][l - 1];
+    $('insight').innerHTML = ins + ' Each level is <strong>made of</strong> the level before it.';
+  }
+
+  // ---------- sorting investigation ----------
+  var order = [], idx = 0, log = [];
+  function shuffle() { order = ITEMS.map(function (_, i) { return i; }); for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; } idx = 0; }
+  function showItem() { $('item').textContent = ITEMS[order[idx % order.length]][0]; }
+  function render() {
+    var b = $('trials'); b.textContent = '';
+    if (!log.length) { var c = b.insertRow().insertCell(); c.colSpan = 5; c.textContent = 'No answers yet'; $('score').textContent = ''; return; }
+    log.forEach(function (r, i) { var tr = b.insertRow(); [i + 1, r.name, LV[r.g - 1], LV[r.a - 1], r.g === r.a ? '✓' : '✗'].forEach(function (x) { tr.insertCell().textContent = String(x); }); tr.cells[4].style.color = r.g === r.a ? '#138a4b' : '#dc143c'; });
+    var ok = log.filter(function (r) { return r.g === r.a; }).length; $('score').textContent = 'Correct: ' + ok + ' of ' + log.length;
+  }
+  $('record').addEventListener('click', function () {
+    var it = ITEMS[order[idx % order.length]], g = +$('guess').value; log.push({ name: it[0], g: g, a: it[1] });
+    $('feedback').textContent = g === it[1] ? 'Correct — ' + it[0] + ' is ' + (it[1] === 4 ? 'an ' : 'a ') + LV[it[1] - 1].toLowerCase() + '.' : 'Not quite: ' + it[0] + ' is ' + (it[1] === 4 || it[1] === 3 ? 'an ' : 'a ') + LV[it[1] - 1].toLowerCase() + '. ' + ['It is a single unit of life.', 'It is made of many similar cells.', 'It is made of several different tissues.', 'It is a group of organs working together.', 'It is a whole living thing.'][it[1] - 1];
+    idx++; showItem(); render();
+  });
+  $('next').addEventListener('click', function () { idx++; showItem(); });
+  $('clear').addEventListener('click', function () { log = []; shuffle(); showItem(); render(); $('feedback').textContent = 'Cleared. Start sorting again.'; });
+  ['lvl', 'chain'].forEach(function (id) { $(id).addEventListener('input', update); $(id).addEventListener('change', update); });
+  document.querySelectorAll('[data-page]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('[data-page]').forEach(function (t) { t.setAttribute('aria-selected', t === b ? 'true' : 'false'); });
+      document.querySelectorAll('.lab').forEach(function (p) { p.hidden = p.id !== b.dataset.page; });
+    });
+  });
+  shuffle(); showItem(); render(); update();
+  window.__lvlVal = function () { return { tab: tab(), level: level(), chain: chain() }; };
+
+  // ================= 3D =================
+  var G = {}, LBL = {}, FOOD, FLOW, FLOWC = [], T;
+  var V = function (x, y, z) { return new T.Vector3(x, y, z); };
+  function M(c, o) { return new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.55 }, o || {})); }
+  function add(p, g, m) { var x = new T.Mesh(g, m); p.add(x); return x; }
+  function curve(pts) { return new T.CatmullRomCurve3(pts.map(function (p) { return V(p[0], p[1], p[2]); })); }
+  function tube(c, r, rf, seg) { // tube along curve c with radius r * rf(u)
+    var g = new T.TubeGeometry(c, seg || 64, r, 16, false), P = g.attributes.position, n = 17, v = new T.Vector3();
+    for (var k = 0; k < P.count; k++) { var i = Math.floor(k / n), u = i / (seg || 64), p = c.getPointAt(u); v.fromBufferAttribute(P, k).sub(p).multiplyScalar(rf ? rf(u) : 1).add(p); P.setXYZ(k, v.x, v.y, v.z); }
+    g.computeVertexNormals(); return g;
+  }
+  function spindle(len, r) { var pts = []; for (var i = 0; i <= 20; i++) { var u = i / 20; pts.push(new T.Vector2(Math.max(0.002, r * Math.pow(Math.sin(u * Math.PI), 0.8)), (u - 0.5) * len)); } return new T.LatheGeometry(pts, 20); }
+  var SPH;
+  function lab(key, text, obj, info, off, side) { (LBL[key] = LBL[key] || []).push({ text: text, obj: obj, info: info, off: off, side: side }); }
+
+  function buildDigCell(g) {
+    var cell = add(g, spindle(2.2, 0.32), M(0xe88a8a, { transparent: true, opacity: 0.55, depthWrite: false })); cell.rotation.z = Math.PI / 2;
+    var nuc = add(g, SPH, M(0x6a3fa0)); nuc.scale.set(0.32, 0.1, 0.1);
+    var mit = [];
+    for (var i = 0; i < 7; i++) { var m = add(g, new T.CapsuleGeometry ? new T.CapsuleGeometry(0.025, 0.08, 4, 8) : SPH, M(0xf0a040)); m.position.set(-0.7 + i * 0.23, (i % 2 ? 0.1 : -0.11), (i % 3 - 1) * 0.06); m.rotation.z = 1.3 + i; mit.push(m); }
+    lab('dig1', 'Cell membrane', cell, '<b>Cell membrane</b>: thin outer layer that controls what enters and leaves the cell.', V(0.3, 0.26, 0), 'R');
+    lab('dig1', 'Nucleus', nuc, '<b>Nucleus</b>: controls the cell. A smooth muscle cell has one long nucleus in the middle.', null, 'L');
+    lab('dig1', 'Cytoplasm', cell, '<b>Cytoplasm</b>: jelly-like part where the cell’s work happens.', V(-0.6, -0.12, 0.05), 'L');
+    lab('dig1', 'Mitochondria', mit[5], '<b>Mitochondria</b>: release energy from food so the cell can contract.', null, 'R');
+    return cell;
+  }
+  function buildTissue(g, circ) {
+    var n = 0, mat = M(circ ? 0xc8434f : 0xe88a8a), geo = circ ? new T.BoxGeometry(0.5, 0.11, 0.11) : spindle(0.7, 0.07), IM = new T.InstancedMesh(geo, mat, 80), m = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler();
+    for (var r = 0; r < 9; r++) for (var c = 0; c < 6; c++) {
+      var x = -1.3 + c * 0.5 + (r % 2) * 0.25, y = -1 + r * 0.24, z = Math.sin(r * 1.7 + c) * 0.05;
+      e.set(0, 0, circ ? ((r + c) % 3 - 1) * 0.25 : Math.PI / 2 + Math.sin(r + c) * 0.08); q.setFromEuler(e); m.compose(V(x, y, z), q, V(1, 1, 1)); IM.setMatrixAt(n++, m);
+    }
+    if (circ) for (r = 0; r < 8; r++) { var k = 0; for (c = 0; c < 5; c++) { e.set(0, 0, 1.2); q.setFromEuler(e); m.compose(V(-1.05 + c * 0.5 + (r % 2) * 0.25, -0.88 + r * 0.24, 0), q, V(0.35, 0.8, 0.8)); if (n < 80) IM.setMatrixAt(n++, m); } }
+    IM.count = n; g.add(IM);
+    var one = add(g, circ ? new T.BoxGeometry(0.5, 0.11, 0.11) : spindle(0.7, 0.07), M(0xffd957, { emissive: 0x443300 })); one.position.set(0.95, 0.68, 0.12); one.rotation.z = circ ? 0 : Math.PI / 2;
+    var nucs = new T.InstancedMesh(SPH, M(0x6a3fa0), 60), nn = 0;
+    for (r = 0; r < 9; r++) for (c = 0; c < 6; c++) { m.compose(V(-1.3 + c * 0.5 + (r % 2) * 0.25, -1 + r * 0.24, 0.07), new T.Quaternion(), V(0.07, 0.03, 0.03)); nucs.setMatrixAt(nn++, m); }
+    nucs.count = nn; g.add(nucs);
+    var key = circ ? 'circ2' : 'dig2';
+    lab(key, 'One ' + (circ ? 'heart muscle' : 'muscle') + ' cell', one, '<b>One cell</b> of the tissue (yellow). All the cells around it are the same kind.', null, 'R');
+    lab(key, circ ? 'Cardiac muscle tissue' : 'Smooth muscle tissue', IM, '<b>Tissue</b>: a group of similar cells doing the same job. ' + (circ ? 'Heart cells are branched and joined so they beat together.' : 'These cells line up and contract together.'), V(-0.9, -0.6, 0.1), 'L');
+    lab(key, 'Nuclei', nucs, '<b>Nuclei</b>: each cell keeps its own nucleus.', V(-0.8, 0.5, 0.1), 'L');
+  }
+  var stomachCurve, heartPos = null;
+  function stomachMesh(p, s) {
+    stomachCurve = curve([[-0.15, 0.55, 0], [-0.1, 0.3, 0.02], [-0.05, 0.05, 0.05], [0.15, -0.15, 0.05], [0.42, -0.12, 0.02], [0.55, 0.02, 0]]);
+    var st = add(p, tube(stomachCurve, 0.22, function (u) { return 0.25 + 0.95 * Math.sin(Math.min(1, u * 1.25) * Math.PI) * (1 - 0.35 * u); }, 64), M(0xe58a8a, { roughness: 0.5 }));
+    st.scale.setScalar(s); return st;
+  }
+  function heartMesh(p, s) {
+    var h = new T.Group(); p.add(h); h.scale.setScalar(s);
+    var mm = M(0xb3202f, { roughness: 0.45 });
+    var lv = add(h, SPH, mm); lv.scale.set(0.42, 0.5, 0.4); lv.position.set(0.1, -0.05, 0);
+    var rv = add(h, SPH, mm); rv.scale.set(0.38, 0.44, 0.36); rv.position.set(-0.18, 0.02, 0.06);
+    var ap = add(h, new T.ConeGeometry(0.35, 0.6, 24), mm); ap.position.set(0, -0.42, 0); ap.rotation.set(Math.PI, 0, -0.35);
+    var la = add(h, SPH, M(0xc0404a)); la.scale.setScalar(0.2); la.position.set(0.3, 0.42, -0.08);
+    var ra = add(h, SPH, M(0x6070c0)); ra.scale.setScalar(0.22); ra.position.set(-0.32, 0.4, 0);
+    var ao = add(h, tube(curve([[0.0, 0.3, 0], [0.02, 0.75, 0], [0.25, 0.85, -0.05], [0.4, 0.6, -0.1]]), 0.09, null, 32), M(0xd63a3a));
+    var vc = add(h, new T.CylinderGeometry(0.08, 0.08, 0.6, 16), M(0x4a60c0)); vc.position.set(-0.45, 0.75, 0);
+    h.parts = { lv: lv, rv: rv, ao: ao, vc: vc, la: la, ra: ra }; return h;
+  }
+  // body coordinates: head y 1.4, feet y -1.7
+  function buildDigSystem(g) {
+    var pink = M(0xe58a8a), mouth = add(g, new T.TorusGeometry(0.06, 0.02, 8, 20), pink); mouth.position.set(0, 1.27, 0.18);
+    var oc = curve([[0, 1.25, 0.12], [0, 1.1, 0.02], [0.0, 0.8, 0.0], [0.02, 0.55, 0.02], [0.04, 0.42, 0.04]]), oes = add(g, tube(oc, 0.028, null, 40), pink);
+    var st = stomachMesh(g, 0.42); st.position.set(0.06, 0.2, 0.04);
+    var liver = add(g, SPH, M(0x7a3b26)); liver.scale.set(0.24, 0.1, 0.12); liver.position.set(-0.12, 0.38, 0.06); liver.rotation.z = -0.2;
+    var sp = []; for (var i = 0; i <= 140; i++) { var a = i * 0.42, r = 0.06 + 0.1 * (i % 35) / 35; sp.push([Math.cos(a) * r * 1.3 + 0.0, 0.02 - i * 0.0026, 0.08 + Math.sin(a) * r * 0.5]); }
+    var siC = curve(sp), si = add(g, tube(siC, 0.022, null, 300), M(0xf2b0a0));
+    var liC = curve([[-0.26, -0.33, 0.06], [-0.27, 0.12, 0.06], [0.0, 0.16, 0.08], [0.26, 0.12, 0.06], [0.27, -0.3, 0.06], [0.06, -0.38, 0.05], [0.02, -0.5, 0.03]]), li = add(g, tube(liC, 0.04, null, 80), M(0xc77a6a));
+    lab('dig4', 'Mouth', mouth, '<b>Mouth</b>: teeth chew food; saliva starts digesting starch.', null, 'L');
+    lab('dig4', 'Oesophagus (food pipe)', oes, '<b>Oesophagus</b>: muscular tube that squeezes food down to the stomach.', V(0, 0.15, 0), 'L');
+    lab('dig4', 'Liver', liver, '<b>Liver</b>: makes bile, which helps digest fats.', null, 'L');
+    lab('dig4', 'Stomach', st, '<b>Stomach</b>: churns food with acid and juices.', V(0.12, 0.12, 0), 'R');
+    lab('dig4', 'Small intestine', si, '<b>Small intestine</b>: finishes digestion; nutrients are absorbed into the blood.', V(0.05, -0.15, 0.08), 'R');
+    lab('dig4', 'Large intestine', li, '<b>Large intestine</b>: absorbs water from what is left.', V(0.26, -0.15, 0.06), 'R');
+    var whole = curve([[0, 1.25, 0.12], [0, 0.8, 0], [0.04, 0.42, 0.04], [0.06, 0.27, 0.06], [0.15, 0.12, 0.06], [0.25, 0.18, 0.05], [0.05, 0.0, 0.1], [-0.1, -0.15, 0.1], [0.05, -0.3, 0.1], [-0.26, -0.33, 0.06], [-0.27, 0.12, 0.06], [0.26, 0.12, 0.06], [0.27, -0.3, 0.06], [0.02, -0.5, 0.03]]);
+    FOOD = add(g, SPH, M(0x8fd14f, { emissive: 0x224400 })); FOOD.scale.setScalar(0.035); FOOD.path = whole;
+  }
+  function buildCircSystem(g) {
+    var h = heartMesh(g, 0.16); h.position.set(0.05, 0.6, 0.06); heartPos = h;
+    var red = M(0xd63a3a), blue = M(0x4a60c0);
+    var routes = [
+      [[0.05, 0.7, 0.06], [0.04, 0.95, 0.05], [0.06, 1.2, 0.08], [0.1, 1.45, 0.05]],
+      [[0.05, 0.7, 0.06], [0.25, 0.92, 0.04], [0.45, 0.85, 0.02], [0.5, 0.35, 0.03], [0.56, -0.22, 0.04]],
+      [[0.05, 0.7, 0.06], [-0.2, 0.92, 0.04], [-0.45, 0.85, 0.02], [-0.5, 0.35, 0.03], [-0.56, -0.22, 0.04]],
+      [[0.05, 0.6, 0.06], [0.06, 0.1, 0.03], [0.1, -0.45, 0.03], [0.17, -1.0, 0.04], [0.19, -1.6, 0.06]],
+      [[0.05, 0.6, 0.06], [0.0, 0.1, 0.03], [-0.1, -0.45, 0.03], [-0.17, -1.0, 0.04], [-0.19, -1.6, 0.06]]
+    ];
+    routes.forEach(function (r, i) {
+      var a = curve(r), b = curve(r.map(function (p) { return [p[0] + (p[0] >= 0.05 ? -0.035 : 0.035), p[1], p[2] - 0.04]; }));
+      var ta = add(g, tube(a, 0.016, null, 48), red), tb = add(g, tube(b, 0.014, null, 48), blue); FLOWC.push(a);
+      if (i === 1) { lab('circ4', 'Arteries (away from heart)', ta, '<b>Arteries</b> carry blood rich in oxygen away from the heart.', V(0.03, 0.1, 0.02), 'R'); lab('circ4', 'Veins (back to heart)', tb, '<b>Veins</b> bring blood back to the heart.', V(-0.02, -0.2, 0.0), 'R'); }
+    });
+    lab('circ4', 'Heart', h, '<b>Heart</b>: the pump of the system.', V(0.04, 0.02, 0.04), 'L');
+    lab('circ4', 'Blood', g, '<b>Blood</b>: a liquid tissue that carries oxygen, food and waste.', V(-0.5, 0.1, 0.05), 'L');
+    var IMf = new T.InstancedMesh(SPH, M(0xff5a5a, { emissive: 0x550000 }), 40); g.add(IMf); FLOW = IMf;
+  }
+  function body(g, key) {
+    var mat = M(0xf1c7a5, { transparent: true, opacity: 0.22, depthWrite: false, side: T.DoubleSide });
+    var hd = add(g, SPH, mat); hd.scale.set(0.2, 0.25, 0.21); hd.position.y = 1.4;
+    add(g, new T.CylinderGeometry(0.08, 0.09, 0.15, 16), mat).position.y = 1.13;
+    var to = add(g, SPH, mat); to.scale.set(0.42, 0.72, 0.24); to.position.y = 0.38;
+    [-1, 1].forEach(function (s) { var a = add(g, new T.CylinderGeometry(0.06, 0.05, 1.15, 12), mat); a.position.set(s * 0.52, 0.35, 0); a.rotation.z = s * 0.1; var l = add(g, new T.CylinderGeometry(0.1, 0.07, 1.25, 12), mat); l.position.set(s * 0.17, -1.05, 0); });
+    lab(key, 'Whole organism', to, '<b>Organism</b>: one complete living thing. All its organ systems work together.', V(-0.3, 0.55, 0), 'L');
+    lab(key, 'Other systems: bones, lungs, nerves…', hd, 'Other organ systems — skeletal, respiratory, nervous, excretory — fill the same body and depend on each other.', V(0.12, 0.1, 0), 'R');
+  }
+  function buildCircCell(g) {
+    var mm = M(0xc8434f, { transparent: true, opacity: 0.6, depthWrite: false });
+    var b = add(g, new T.BoxGeometry(1.6, 0.45, 0.4), mm);
+    var br1 = add(g, new T.BoxGeometry(0.7, 0.35, 0.35), mm); br1.position.set(1.0, 0.3, 0); br1.rotation.z = 0.6;
+    var br2 = add(g, new T.BoxGeometry(0.7, 0.35, 0.35), mm); br2.position.set(-1.0, -0.3, 0); br2.rotation.z = 0.6;
+    for (var i = 0; i < 9; i++) { var s = add(g, new T.BoxGeometry(0.02, 0.46, 0.41), M(0x8a1f2a)); s.position.x = -0.72 + i * 0.18; }
+    var nuc = add(g, SPH, M(0x6a3fa0)); nuc.scale.set(0.2, 0.1, 0.1);
+    var dsc = add(g, new T.BoxGeometry(0.04, 0.48, 0.43), M(0xffd957)); dsc.position.x = 0.8;
+    lab('circ1', 'Cell membrane', b, '<b>Cell membrane</b>: outer layer of the cell.', V(-0.4, 0.23, 0), 'L');
+    lab('circ1', 'Nucleus', nuc, '<b>Nucleus</b>: controls the cell.', null, 'L');
+    lab('circ1', 'Stripes (muscle fibres)', b, 'Heart muscle cells are <b>striped</b> and <b>branched</b>.', V(0.35, -0.23, 0.2), 'R');
+    lab('circ1', 'Joins to the next cell', dsc, 'Special joins let the signal to beat pass from cell to cell.', null, 'R');
+  }
+  var V3 = Viewer3D({
+    aria: '3D model of the levels of organisation in the human body',
+    scene: function (TH, root) {
+      T = TH; SPH = new T.SphereGeometry(1, 24, 16);
+      ['dig1', 'dig2', 'dig3', 'sysD', 'body', 'circ1', 'circ2', 'circ3', 'sysC'].forEach(function (k) { G[k] = new T.Group(); root.add(G[k]); });
+      buildDigCell(G.dig1); buildTissue(G.dig2, false); buildTissue(G.circ2, true); buildCircCell(G.circ1);
+      var st = stomachMesh(G.dig3, 1.9); st.position.set(-0.2, -0.05, 0);
+      lab('dig3', 'From oesophagus', st, 'Food enters from the <b>oesophagus</b>.', V(-0.28, 1.0, 0), 'L');
+      lab('dig3', 'Muscle tissue (wall)', st, '<b>Muscle tissue</b> in the wall squeezes and churns the food.', V(-0.35, 0.2, 0.3), 'L');
+      lab('dig3', 'Lining tissue (inside)', st, '<b>Epithelial (lining) tissue</b> makes acid and digestive juices.', V(0.25, -0.3, 0.3), 'R');
+      lab('dig3', 'Nerve & blood tissues', st, '<b>Nerve tissue</b> controls the muscles; <b>blood</b> brings oxygen and food.', V(0.5, -0.05, 0.2), 'R');
+      lab('dig3', 'To small intestine', st, 'Food leaves to the <b>small intestine</b>.', V(0.85, 0.05, 0), 'R');
+      var h = heartMesh(G.circ3, 1.5); h.position.y = -0.15;
+      lab('circ3', 'Cardiac muscle (wall)', h.parts.lv, '<b>Cardiac muscle tissue</b> forms the thick wall that pumps.', V(0.3, -0.1, 0.3), 'R');
+      lab('circ3', 'Aorta (main artery)', h.parts.ao, '<b>Aorta</b>: carries blood out to the body.', V(0.2, 0.3, 0), 'R');
+      lab('circ3', 'Vein bringing blood back', h.parts.vc, '<b>Vena cava</b>: brings blood back from the body.', V(0, 0.3, 0), 'L');
+      lab('circ3', 'Lining, valves, nerves', h.parts.rv, 'Lining tissue, valves (made of connective tissue) and nerves also make up the heart.', V(-0.3, 0, 0.3), 'L');
+      buildDigSystem(G.sysD); buildCircSystem(G.sysC);
+      body(G.body, 'body');
+    },
+    frame: function (t) {
+      var v = window.__lvlVal(), c = v.chain, l = v.level, show = {};
+      if (l === 1) show[c + '1'] = 1; else if (l === 2) show[c + '2'] = 1; else if (l === 3) show[c + '3'] = 1;
+      else { show[c === 'dig' ? 'sysD' : 'sysC'] = 1; if (l === 5) show.body = 1; }
+      var key = c + l + '';
+      if (G._k !== key) { G._k = key; G._t = t; }
+      var grow = Math.min(1, (t - G._t) / 0.5 + 0.2); if (!(grow > 0)) grow = 1;
+      Object.keys(G).forEach(function (k) { if (k[0] === '_') return; G[k].visible = !!show[k]; G[k].scale.setScalar(show[k] ? 0.6 + 0.4 * (1 - Math.pow(1 - grow, 3)) : 1); });
+      var dz = c === "dig" && l === 4; G.sysD.position.y = dz ? -0.38 : 0; G.sysC.position.y = 0; G.body.position.y = 0;
+      // beating heart, moving food, flowing blood
+      var beat = 1 + 0.06 * Math.max(0, Math.sin(t * 7.5));
+      if (G.circ3.children[0]) G.circ3.children[0].scale.setScalar(1.5 * beat);
+      if (heartPos) heartPos.scale.setScalar(0.16 * beat);
+      if (FOOD) FOOD.position.copy(FOOD.path.getPointAt((t * 0.06) % 1));
+      if (FLOW) { var m = new T.Matrix4(); for (var i = 0; i < 40; i++) { var cv = FLOWC[i % 5], u = ((t * 0.25) + i / 40 * 1.7) % 1; var p = cv.getPointAt(u); m.makeScale(0.018, 0.018, 0.018); m.setPosition(p.x, p.y, p.z); FLOW.setMatrixAt(i, m); } FLOW.instanceMatrix.needsUpdate = true; }
+      var labels = l <= 3 ? LBL[c + l] : (LBL[c === 'dig' ? 'dig4' : 'circ4'] || []).concat(l === 5 ? LBL.body : []);
+      var ex = D[c][l - 1].ex;
+      return { title: 'Level ' + l + ': ' + LV[l - 1] + ' — ' + ex, size: dz ? 2.0 : [2.6, 3.0, 2.4, 3.5, 3.7][l - 1], labels: labels || [] };
+    }
+  });
+})();

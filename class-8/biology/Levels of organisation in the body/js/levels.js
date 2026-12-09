@@ -152,6 +152,18 @@
   }
   // a group that turns model space (z up, metres) into lab space (y up); s = lab units per metre
   function anatSpace(p, s) { var o = new T.Group(); o.rotation.x = -Math.PI / 2; o.scale.setScalar(s); p.add(o); return o; }
+  // anchor on the front surface of organ n, inside the model-space box f(x, y, z) (y < 0 is the front)
+  function pin(sp, n, f) {
+    var P = anatGeo(n).attributes.position, s = new T.Vector3(), k = 0, fy = 9;
+    for (var i = 0; i < P.count; i++) { var x = P.getX(i), y = P.getY(i), z = P.getZ(i); if (f(x, y, z)) { s.x += x; s.z += z; k++; fy = Math.min(fy, y); } }
+    var a = new T.Object3D(); a.position.set(s.x / k, fy, s.z / k); sp.add(a); return a;
+  }
+  // point on organ a that is closest to organ b (where they join)
+  function touch(sp, a, b) {
+    var A = anatGeo(a).attributes.position, B = anatGeo(b).attributes.position, best = 9, bi = 0, step = Math.max(1, Math.floor(B.count / 3000));
+    for (var i = 0; i < A.count; i++) { for (var j = 0; j < B.count; j += step) { var dx = A.getX(i) - B.getX(j), dy = A.getY(i) - B.getY(j), dz = A.getZ(i) - B.getZ(j), d2 = dx * dx + dy * dy + dz * dz; if (d2 < best) { best = d2; bi = i; } } }
+    var o = new T.Object3D(); o.position.set(A.getX(bi), A.getY(bi), A.getZ(bi)); sp.add(o); return o;
+  }
   function organ(sp, n, mat) { var me = add(sp, anatGeo(n), mat), a = new T.Object3D(); anatGeo(n).boundingBox.getCenter(a.position); sp.add(a); me.anchor = a; return me; }
   // put model point (center of organ n) at lab position (x, y, z) inside space group sp
   function centerOn(sp, n, x, y, z) { var c = anatGeo(n).boundingBox.getCenter(new T.Vector3()), s = sp.scale.x; sp.position.set(x - c.x * s, y - c.z * s, z + c.y * s); }
@@ -161,15 +173,14 @@
     var sp = anatSpace(g, 1.77); sp.position.set(0, 0.6 - 1.77 * 1.29, 0);
     var oes = organ(sp, 'oes', OM('oes')), st = organ(sp, 'stomach', OM('stomach')), liver = organ(sp, 'liver', OM('liver')), pan = organ(sp, 'pancreas', OM('pancreas')), si = organ(sp, 'si', OM('si')), li = organ(sp, 'li', OM('li'));
     var top = anatGeo('oes').boundingBox.max.z * 1.77 + sp.position.y, pink = M(0xe58a8a);
-    var mouth = add(g, new T.TorusGeometry(0.06, 0.02, 8, 20), pink); mouth.position.set(0, 1.27, 0.18);
-    add(g, tube(curve([[0, 1.25, 0.12], [0, (1.25 + top) / 2, 0.06], [0, top, 0.03]]), 0.022, null, 16), pink);
+    var mouth = add(g, new T.TorusGeometry(0.035, 0.012, 8, 20), pink); mouth.position.set(0, 1.025, 0.17);
     lab('dig4', 'Mouth', mouth, '<b>Mouth</b>: teeth chew food; saliva starts digesting starch.', null, 'L');
-    lab('dig4', 'Oesophagus (food pipe)', oes.anchor, '<b>Oesophagus</b>: muscular tube that squeezes food down to the stomach.', V(0, 0.1, 0), 'L');
-    lab('dig4', 'Liver', liver.anchor, '<b>Liver</b>: makes bile, which helps digest fats.', null, 'L');
-    lab('dig4', 'Stomach', st.anchor, '<b>Stomach</b>: churns food with acid and juices.', null, 'R');
+    lab('dig4', 'Oesophagus (food pipe)', pin(sp, 'oes', function (x, y, z) { return z > 1.33 && z < 1.40; }), '<b>Oesophagus</b>: muscular tube that squeezes food down to the stomach.', null, 'L');
+    lab('dig4', 'Liver', pin(sp, 'liver', function (x) { return x < -0.06; }), '<b>Liver</b>: makes bile, which helps digest fats.', null, 'L');
+    lab('dig4', 'Stomach', pin(sp, 'stomach', function (x, y, z) { return x > 0.04 && z > 1.12; }), '<b>Stomach</b>: churns food with acid and juices.', null, 'R');
     lab('dig4', 'Pancreas', pan.anchor, '<b>Pancreas</b>: makes juices that digest proteins, fats and starch.', null, 'R');
     lab('dig4', 'Small intestine', si.anchor, '<b>Small intestine</b>: finishes digestion; nutrients are absorbed into the blood.', null, 'R');
-    lab('dig4', 'Large intestine', li.anchor, '<b>Large intestine</b>: absorbs water from what is left.', null, 'L');
+    lab('dig4', 'Large intestine', pin(sp, 'li', function (x, y, z) { return x < -0.08 && z > 0.96 && z < 1.06; }), '<b>Large intestine</b>: absorbs water from what is left.', null, 'L');
   }
   // body coordinates: head y 1.4, feet y -1.7
   function buildDigSystem(g) {
@@ -209,7 +220,32 @@
     lab('circ4', 'Blood', g, '<b>Blood</b>: a liquid tissue that carries oxygen, food and waste.', V(-0.5, 0.1, 0.05), 'L');
     var IMf = new T.InstancedMesh(SPH, M(0xff5a5a, { emissive: 0x550000 }), 40); g.add(IMf); FLOW = IMf;
   }
+  // human figure sized to the Z-Anatomy skeleton (lab y = 1.77 * model z - 1.683)
+  function bodyAnat(g, key) {
+    var sp = anatSpace(g, 1.77); sp.position.set(0, 0.6 - 1.77 * 1.29, 0);
+    var skel = organ(sp, 'skel', M(0xeee3c8, { roughness: 0.7, side: T.DoubleSide }));
+    var lungs = organ(sp, 'lungs', M(0xf09aa8, { roughness: 0.6, transparent: true, opacity: 0.75, side: T.DoubleSide }));
+    var skin = M(0xf1c7a5, { transparent: true, opacity: 0.24, depthWrite: false, roughness: 0.6 });
+    var tprof = [[0.001, -0.25], [0.16, -0.24], [0.27, -0.15], [0.3, 0.0], [0.27, 0.1], [0.23, 0.2], [0.25, 0.35], [0.3, 0.52], [0.33, 0.68], [0.33, 0.78], [0.27, 0.85], [0.13, 0.89], [0.001, 0.9]].map(function (p) { return new T.Vector2(p[0], p[1]); });
+    var torso = add(g, new T.LatheGeometry(tprof, 40), skin); torso.scale.z = 0.6;
+    var neck = add(g, new T.CylinderGeometry(0.075, 0.085, 0.2, 20), skin); neck.position.y = 0.95;
+    var head = add(g, SPH, skin); head.scale.set(0.15, 0.2, 0.17); head.position.set(0, 1.16, 0.01);
+    var taper = function (a, b) { return function (u) { return a + (b - a) * u; }; };
+    [-1, 1].forEach(function (s) {
+      add(g, SPH, skin).scale.setScalar(0.085);
+      var sh = g.children[g.children.length - 1]; sh.position.set(s * 0.33, 0.76, 0);
+      add(g, tube(curve([[s * 0.34, 0.76, 0], [s * 0.39, 0.45, -0.01], [s * 0.42, 0.22, 0.0], [s * 0.47, -0.05, 0.04], [s * 0.5, -0.3, 0.06]]), 0.075, taper(1, 0.55), 40), skin);
+      var hand = add(g, SPH, skin); hand.scale.set(0.035, 0.08, 0.05); hand.position.set(s * 0.51, -0.4, 0.07);
+      add(g, tube(curve([[s * 0.16, -0.12, 0], [s * 0.16, -0.5, 0.01], [s * 0.15, -0.83, 0.02], [s * 0.14, -1.2, -0.01], [s * 0.13, -1.55, 0]]), 0.13, taper(1, 0.45), 48), skin);
+      var foot = add(g, SPH, skin); foot.scale.set(0.055, 0.04, 0.13); foot.position.set(s * 0.13, -1.62, 0.07);
+    });
+    lab(key, 'Whole organism', torso, '<b>Organism</b>: one complete living thing. All its organ systems work together.', V(-0.25, 0.55, 0.1), 'L');
+    lab(key, 'Lungs (respiratory system)', lungs.anchor, '<b>Respiratory system</b>: lungs take in oxygen and remove carbon dioxide.', V(0.08, 0.05, 0.05), 'R');
+    var bone = new T.Object3D(); bone.position.set(0.15, -0.6, 0); g.add(bone);
+    lab(key, 'Skeleton (bones)', bone, '<b>Skeletal system</b>: bones support the body, protect organs and help us move. Nerves, kidneys and other systems fill the same body and depend on each other.', null, 'R');
+  }
   function body(g, key) {
+    if (window.ANAT) return bodyAnat(g, key);
     var mat = M(0xf1c7a5, { transparent: true, opacity: 0.22, depthWrite: false, side: T.DoubleSide });
     var hd = add(g, SPH, mat); hd.scale.set(0.2, 0.25, 0.21); hd.position.y = 1.4;
     add(g, new T.CylinderGeometry(0.08, 0.09, 0.15, 16), mat).position.y = 1.13;
@@ -231,6 +267,68 @@
     lab('circ1', 'Stripes (muscle fibres)', b, 'Heart muscle cells are <b>striped</b> and <b>branched</b>.', V(0.35, -0.23, 0.2), 'R');
     lab('circ1', 'Joins to the next cell', dsc, 'Special joins let the signal to beat pass from cell to cell.', null, 'R');
   }
+  // ---- cut-away stomach: front of the wall removed, muscle layers peeled back in steps, lining folds, vessels
+  var CLIP = [];
+  function canvasTex(draw, rep) { var c = document.createElement('canvas'); c.width = c.height = 256; draw(c.getContext('2d')); var t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rep, rep); return t; }
+  function stripes(bg, fg, rot) { var t = canvasTex(function (g) { g.fillStyle = bg; g.fillRect(0, 0, 256, 256); g.strokeStyle = fg; for (var i = 0; i < 256; i += 8) { g.lineWidth = 2 + (i % 24 === 0 ? 1 : 0); g.beginPath(); g.moveTo(i + 2, 0); g.bezierCurveTo(i + 5, 90, i - 1, 170, i + 2, 256); g.stroke(); } }, 6); t.center.set(0.5, 0.5); t.rotation = rot; return t; }
+  function rugae() { return canvasTex(function (g) { g.fillStyle = '#df8b80'; g.fillRect(0, 0, 256, 256); g.lineCap = 'round'; for (var r = 0; r < 256; r += 18) { g.strokeStyle = '#b55c56'; g.lineWidth = 6; g.beginPath(); for (var x = 0; x <= 256; x += 8) { var y = r + 7 * Math.sin(x / 19 + r) + 3 * Math.sin(x / 7 + r * 0.3); if (x) g.lineTo(x, y); else g.moveTo(x, y); } g.stroke(); g.strokeStyle = '#f6c2b8'; g.lineWidth = 2; g.stroke(); } }, 4); }
+  function shellGeo(base, off, mm, bump) { // copy of base pushed along its normals by off (metres); planar uv from front
+    var g = base.clone(), P = g.attributes.position, N = base.attributes.normal, uv = new Float32Array(P.count * 2);
+    for (var i = 0; i < P.count; i++) { var o2 = off + (bump ? bump(P.getX(i), P.getY(i), P.getZ(i)) : 0); P.setXYZ(i, P.getX(i) + N.getX(i) * o2, P.getY(i) + N.getY(i) * o2, P.getZ(i) + N.getZ(i) * o2); uv[2 * i] = (P.getX(i) - mm.min.x) / 0.13; uv[2 * i + 1] = (P.getZ(i) - mm.min.z) / 0.13; }
+    g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.computeVertexNormals(); return g;
+  }
+  var ZD = null;
+  function clipMat(sp, mat, nx, ny, nz, c, xd) { var L = new T.Plane(new T.Vector3(nx, ny, nz), -c), W = L.clone(); mat.clippingPlanes = (mat.clippingPlanes || []).concat([W]); CLIP.push({ l: L, w: W, o: sp }); if (xd !== undefined) { var L2 = new T.Plane(new T.Vector3(-1, 0, 0), xd), W2 = L2.clone(); mat.clippingPlanes.push(W2); mat.clipIntersection = true; CLIP.push({ l: L2, w: W2, o: sp }); if (ZD !== null) { var L3 = new T.Plane(new T.Vector3(0, 0, -1), ZD), W3 = L3.clone(); mat.clippingPlanes.push(W3); CLIP.push({ l: L3, w: W3, o: sp }); } } return mat; }
+  function ptOn(g, f, off) { var P = g.attributes.position, N = g.attributes.normal, s = new T.Vector3(), n = new T.Vector3(), k = 0; for (var i = 0; i < P.count; i += 3) { var x = P.getX(i), y = P.getY(i), z = P.getZ(i); if (f(x, y, z)) { s.x += x; s.y += y; s.z += z; n.x += N.getX(i); n.y += N.getY(i); n.z += N.getZ(i); k++; } } if (!k) return null; s.divideScalar(k); return s.add(n.normalize().multiplyScalar(off || 0)); }
+  function buildStomachCutaway(g) {
+    g.rotation.set(0.15, -0.5, 0); var ss = anatSpace(g, 9.5); centerOn(ss, 'stomach', -0.05, -0.05, 0);
+    var base = anatGeo('stomach'), bb = base.boundingBox, yc = (bb.min.y + bb.max.y) / 2 - 0.024; ZD = bb.min.z + 0.08; var A = function (p) { var o = new T.Object3D(); o.position.copy(p); ss.add(o); return o; };
+    // layers, outside -> inside. Each is cut a little further back, so they show as steps around the opening.
+    var L = [
+      { k: 'serosa', off: 0, cut: yc + 0.008, mat: M(0xdc9a90, { roughness: 0.55 }) },
+      { k: 'long', off: -0.0025, cut: yc + 0.0055, mat: M(0xffffff, { map: stripes('#b5474a', '#8a2a31', 0), roughness: 0.6 }) },
+      { k: 'circ', off: -0.005, cut: yc + 0.003, mat: M(0xffffff, { map: stripes('#c0504f', '#902f35', Math.PI / 2), roughness: 0.6 }) },
+      { k: 'obl', off: -0.0075, cut: yc, mat: M(0xffffff, { map: stripes('#c95a57', '#99363b', Math.PI / 4), roughness: 0.6, side: T.DoubleSide }) },
+      { k: 'sub', off: -0.0095, cut: yc, mat: M(0xf0d6c4, { roughness: 0.8, side: T.DoubleSide }) }
+    ];
+    var XD = 0.006; L.forEach(function (l) { l.geo = shellGeo(base, l.off, bb); add(ss, l.geo, clipMat(ss, l.mat, 0, 1, 0, l.cut, XD)); });
+    var rt = rugae(), mucG = shellGeo(base, -0.011, bb, function (x, y, z) { var w = Math.sin(z * 260 + 2.2 * Math.sin(x * 140) + 1.3 * Math.sin(y * 170)); return -0.0022 * Math.pow(Math.max(0, w), 3); });
+    add(ss, mucG, clipMat(ss, M(0xffffff, { map: rt, bumpMap: rt, bumpScale: 4, roughness: 0.55, side: T.BackSide }), 0, 1, 0, yc, XD));
+    var lamp = new T.PointLight(0xffffff, 0.7, 0, 0); lamp.position.set(0, 0, 1.2); g.add(lamp);
+    // short piece of oesophagus entering at the top
+    var cp = touch(ss, 'stomach', 'oes').position, oc = new T.CatmullRomCurve3([cp.clone().add(new T.Vector3(0.002, 0, -0.004)), cp.clone().add(new T.Vector3(-0.004, 0, 0.02)), cp.clone().add(new T.Vector3(-0.004, 0.002, 0.05))]);
+    var oesT = add(ss, tube(oc, 0.0075, function (u) { return 1 - 0.15 * u; }, 24), M(0xdc9a90, { roughness: 0.55 }));
+    // vessels along the two curvatures, with branches over the back wall
+    var mid = (bb.min.y + bb.max.y) / 2, P = base.attributes.position, gc = [], lc = [], N = base.attributes.normal;
+    for (var z = bb.min.z + 0.004; z < bb.max.z - 0.004; z += 0.006) {
+      var bx = -9, bi = -1, sx = 9, si = -1;
+      for (var i = 0; i < P.count; i += 2) { if (Math.abs(P.getZ(i) - z) > 0.003 || Math.abs(P.getY(i) - (yc + 0.04)) > 0.005) continue; var x = P.getX(i); if (x > bx) { bx = x; bi = i; } if (x < sx && P.getX(i) > -0.03) { sx = x; si = i; } }
+      if (bi >= 0 && z > bb.min.z + 0.02) gc.push(new T.Vector3(P.getX(bi) + N.getX(bi) * 0.002, P.getY(bi), P.getZ(bi) + N.getZ(bi) * 0.002));
+      if (si >= 0 && z > bb.min.z + 0.045) lc.push(new T.Vector3(P.getX(si) + N.getX(si) * 0.002, P.getY(si), P.getZ(si) + N.getZ(si) * 0.002));
+    }
+    gc.sort(function (a, b) { return a.z - b.z; }); lc.sort(function (a, b) { return a.z - b.z; });
+    var red = clipMat(ss, M(0xd8333a, { roughness: 0.4 }), 0, 1, 0, yc - 0.05, XD), blue = clipMat(ss, M(0x4a63c8, { roughness: 0.4 }), 0, 1, 0, yc - 0.05, XD), yel = clipMat(ss, M(0xffd34a, { emissive: 0x332800 }), 0, 1, 0, yc - 0.05, XD);
+    var vt = function (pts, r, m, dy) { if (pts.length < 2) return null; var c = new T.CatmullRomCurve3(pts.map(function (p) { return p.clone().add(new T.Vector3(0, dy, 0)); })); return add(ss, new T.TubeGeometry(c, 80, r, 8, false), m); };
+    var art = vt(gc, 0.0011, red, -0.002), vn = vt(gc, 0.0011, blue, 0.002); vt(lc, 0.0009, red, -0.002); vt(lc, 0.0009, blue, 0.002);
+    var nerve = vt(lc, 0.0006, yel, 0.005);
+    // branches: from each curvature point across the back wall (snapped to the outer surface)
+    var back = []; for (i = 0; i < P.count; i += 7) if (P.getY(i) > yc + 0.04) back.push(i);
+    var snap = function (p) { var best = 9, bj = 0; back.forEach(function (j) { var dx = P.getX(j) - p.x, dz = P.getZ(j) - p.z, d = dx * dx + dz * dz; if (d < best) { best = d; bj = j; } }); return new T.Vector3(P.getX(bj) + N.getX(bj) * 0.0015, P.getY(bj) + N.getY(bj) * 0.0015, P.getZ(bj) + N.getZ(bj) * 0.0015); };
+    var ctr = ptOn(base, function (x, y, z) { return x > -0.005 && z > ZD; }, 0);
+    var rim = function (l, ang) { var Pq = l.geo.attributes.position, dx = Math.cos(ang), dz = Math.sin(ang), best = -9, bi = 0; for (var q = 0; q < Pq.count; q++) { var y = Pq.getY(q); if (y < l.cut || y > l.cut + 0.003 || Pq.getZ(q) < ZD) continue; var s = (Pq.getX(q) - ctr.x) * dx + (Pq.getZ(q) - ctr.z) * dz; if (s > best) { best = s; bi = q; } } return A(new T.Vector3(Pq.getX(bi), Pq.getY(bi), Pq.getZ(bi))); };
+
+    // labels
+    var band = function (l, f) { return function (x, y, z) { return y > l.cut && y < l.cut + 0.004 && f(x - ctr.x, z - ctr.z); }; };
+    var pt = function (l, f) { return A(ptOn(l.geo, band(l, f), 0) || ctr); };
+    lab('dig3', 'Oesophagus', touch(ss, 'stomach', 'oes'), 'Food enters from the <b>oesophagus</b> through a ring of muscle at the top.', V(0, 0.15, 0), 'L');
+    lab('dig3', 'Duodenum (to small intestine)', touch(ss, 'stomach', 'si'), 'The stomach empties through the <b>pylorus</b> into the <b>duodenum</b>, the first part of the <b>small intestine</b>.', null, 'L');
+    lab('dig3', 'Outer muscle layer (lengthwise)', rim(L[1], 0.9), '<b>Smooth muscle tissue</b>: fibres run along the length of the stomach.', null, 'R');
+    lab('dig3', 'Middle muscle layer (circular)', rim(L[2], 0.05), '<b>Smooth muscle tissue</b>: fibres run around the stomach and squeeze it narrower.', null, 'R');
+    lab('dig3', 'Inner muscle layer (slanting)', rim(L[3], -0.6), '<b>Smooth muscle tissue</b>: slanting fibres. The three layers pulling different ways churn the food.', null, 'R');
+    lab('dig3', 'Lining with folds (epithelial tissue)', A(ptOn(mucG, function (x, y, z) { return y > yc + 0.02 && Math.abs(x - ctr.x) < 0.02 && Math.abs(z - ctr.z) < 0.02; }, 0) || ctr), '<b>Mucosa</b>: <b>epithelial (lining) tissue</b> in deep folds (rugae). It makes acid, mucus and digestive juices.', null, 'L');
+    if (art) lab('dig3', 'Blood vessels (blood tissue)', A(snap(gc[Math.floor(gc.length * 0.6)].clone().lerp(ctr, 0.5))), '<b>Arteries</b> (red) bring oxygen and food; <b>veins</b> (blue) take blood away. Blood is a <b>connective tissue</b>.', null, 'R');
+    if (nerve) lab('dig3', 'Nerve (nerve tissue)', A(lc[Math.floor(lc.length * 0.5)].clone().add(new T.Vector3(0, 0.005, 0))), '<b>Nerve tissue</b> carries messages that control the muscles and the juices.', null, 'L');
+  }
   var V3 = Viewer3D({
     aria: '3D model of the levels of organisation in the human body',
     scene: function (TH, root) {
@@ -238,12 +336,7 @@
       ['dig1', 'dig2', 'dig3', 'sysD', 'body', 'circ1', 'circ2', 'circ3', 'sysC'].forEach(function (k) { G[k] = new T.Group(); root.add(G[k]); });
       buildDigCell(G.dig1); buildTissue(G.dig2, false); buildTissue(G.circ2, true); buildCircCell(G.circ1);
       if (window.ANAT) {
-        var ss = anatSpace(G.dig3, 11); centerOn(ss, 'stomach', 0, 0, 0); var st = organ(ss, 'stomach', OM('stomach')).anchor;
-        lab('dig3', 'From oesophagus', st, 'Food enters from the <b>oesophagus</b>.', V(-0.1, 0.62, 0), 'L');
-        lab('dig3', 'Muscle tissue (wall)', st, '<b>Muscle tissue</b> in the wall squeezes and churns the food.', V(0.45, 0.25, 0.3), 'R');
-        lab('dig3', 'Lining tissue (inside)', st, '<b>Epithelial (lining) tissue</b> makes acid and digestive juices.', V(0.15, -0.2, 0.3), 'R');
-        lab('dig3', 'Nerve & blood tissues', st, '<b>Nerve tissue</b> controls the muscles; <b>blood</b> brings oxygen and food.', V(0.55, -0.15, 0.2), 'R');
-        lab('dig3', 'To small intestine', st, 'Food leaves to the <b>small intestine</b> (duodenum).', V(-0.55, -0.3, 0), 'L');
+        buildStomachCutaway(G.dig3);
         var hw = new T.Group(); hw.position.y = -0.1; G.circ3.add(hw); var hs = anatSpace(hw, 12); centerOn(hs, 'heart', 0, 0, 0); var hm = organ(hs, 'heart', OM('heart')).anchor;
         lab('circ3', 'Cardiac muscle (wall)', hm, '<b>Cardiac muscle tissue</b> forms the thick wall that pumps.', V(0.3, -0.25, 0.3), 'R');
         lab('circ3', 'Aorta (main artery)', hm, '<b>Aorta</b>: carries blood out to the body.', V(0.05, 0.55, 0), 'R');
@@ -266,6 +359,7 @@
       body(G.body, 'body');
     },
     frame: function (t) {
+      CLIP.forEach(function (c) { c.o.updateMatrixWorld(true); c.w.copy(c.l).applyMatrix4(c.o.matrixWorld); });
       var v = window.__lvlVal(), c = v.chain, l = v.level, show = {};
       if (l === 1) show[c + '1'] = 1; else if (l === 2) show[c + '2'] = 1; else if (l === 3) show[c + '3'] = 1;
       else { show[c === 'dig' ? 'sysD' : 'sysC'] = 1; if (l === 5) show.body = 1; }
@@ -273,7 +367,7 @@
       if (G._k !== key) { G._k = key; G._t = t; }
       var grow = Math.min(1, (t - G._t) / 0.5 + 0.2); if (!(grow > 0)) grow = 1;
       Object.keys(G).forEach(function (k) { if (k[0] === '_') return; G[k].visible = !!show[k]; G[k].scale.setScalar(show[k] ? 0.6 + 0.4 * (1 - Math.pow(1 - grow, 3)) : 1); });
-      var dz = c === "dig" && l === 4; G.sysD.position.y = dz ? (window.ANAT ? -0.48 : -0.38) : 0; G.sysC.position.y = 0; G.body.position.y = 0;
+      var dz = c === "dig" && l === 4; G.sysD.position.y = dz ? (window.ANAT ? -0.36 : -0.38) : 0; G.sysC.position.y = 0; G.body.position.y = 0;
       // beating heart, moving food, flowing blood
       var beat = 1 + 0.06 * Math.max(0, Math.sin(t * 7.5));
       var c0 = G.circ3.children[0]; if (c0) { if (!c0.userData.bs) c0.userData.bs = c0.scale.x; c0.scale.setScalar(c0.userData.bs * beat); }
@@ -282,7 +376,7 @@
       if (FLOW) { var m = new T.Matrix4(); for (var i = 0; i < 40; i++) { var cv = FLOWC[i % 5], u = ((t * 0.25) + i / 40 * 1.7) % 1; var p = cv.getPointAt(u); m.makeScale(0.018, 0.018, 0.018); m.setPosition(p.x, p.y, p.z); FLOW.setMatrixAt(i, m); } FLOW.instanceMatrix.needsUpdate = true; }
       var labels = l <= 3 ? LBL[c + l] : (LBL[c === 'dig' ? 'dig4' : 'circ4'] || []).concat(l === 5 ? LBL.body : []);
       var ex = D[c][l - 1].ex;
-      return { title: 'Level ' + l + ': ' + LV[l - 1] + ' — ' + ex, size: dz ? (window.ANAT ? 1.9 : 2.0) : [(l === 1 && $('chain').value === 'dig' && window.SMC_BIN ? 1.9 : 2.6), 3.0, 2.4, 3.5, 3.7][l - 1], labels: labels || [] };
+      return { title: 'Level ' + l + ': ' + LV[l - 1] + ' — ' + ex, size: dz ? (window.ANAT ? 1.6 : 2.0) : (window.ANAT && l === 3 && c === 'dig') ? 1.75 : [(l === 1 && $('chain').value === 'dig' && window.SMC_BIN ? 1.9 : 2.6), 3.0, 2.4, 3.5, (window.ANAT ? 3.3 : 3.7)][l - 1], labels: labels || [] };
     }
   });
 })();

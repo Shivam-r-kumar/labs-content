@@ -13,6 +13,7 @@
       '<div id="r3info">' + (opt.hint || 'Tap a label to learn more. Drag to rotate.') + '</div>';
     var cv = host.querySelector('canvas'), R;
     try { R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { console.warn('3D unavailable', e); return null; }
+    R.localClippingEnabled = true;
     R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     function dock() { var p = $('investigate') && !$('investigate').hidden ? 'investigate' : 'explore', vis = $(p).querySelector('.visual'); if (host.parentNode !== vis) vis.appendChild(host); }
     dock(); document.querySelectorAll('[data-page]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(dock, 0); }); });

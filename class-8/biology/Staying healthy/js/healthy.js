@@ -64,21 +64,49 @@
   update(); outs('i'); render();
 
   // ================= 3D =================
-  var T, IM = {}, glasses = [], P, plate, meter, meterBg, mm;
-  var SECT = { cer: [-2.6, -1.35, 0xd9a35a], pro: [-1.35, -0.4, 0xe2c04a], veg: [-0.4, 1.35, 0x4caf50], milk: [1.35, 2.0, 0xf5f5f0], fat: [2.0, 2.6, 0xff6f91] };
-  function pos(k, i) { var s = SECT[k], u = (i * 0.618) % 1, a = s[0] + (s[1] - s[0]) * (0.12 + 0.76 * u), r = 0.18 + 0.58 * (((i * 7) % 10) / 10); return [Math.cos(a) * r, Math.sin(a) * r]; }
+  var T, IM = {}, glasses = [], P, plate, meter, meterBg, FG = {};
+  // where each portion sits on the plate (plate-local x, z), per food group
+  var SPOT = {
+    cer: [[-0.42, 0.0], [-0.42, 0.0], [-0.42, 0.0], [-0.42, 0.0], [-0.42, 0.0], [-0.42, 0.0], [-0.42, 0.0]],
+    pro: [[0.05, -0.5], [0.05, -0.36], [0.05, -0.22], [-0.25, -0.5], [-0.25, -0.36]],
+    veg: [[0.42, -0.05], [0.6, 0.1], [0.38, 0.16], [0.56, -0.18], [0.3, -0.2], [0.62, 0.32], [0.4, 0.36]],
+    milk: [[-0.3, 0.52], [-0.08, 0.6], [-0.52, 0.42], [0.14, 0.62]],
+    fat: [[0.05, 0.05], [0.18, 0.3], [-0.06, 0.25], [0.15, 0.12], [-0.1, 0.42], [0.25, 0.45]]
+  };
+  function foodModel(name, size, up, key) { // build a mesh group from window.FOOD[name], centred and scaled so its largest side = size
+    var d = window.FOOD[name], g = new T.Group(), b = d.b, dec = function (s) { var x = atob(s), u = new Uint8Array(x.length); for (var k = 0; k < x.length; k++) u[k] = x.charCodeAt(k); return u.buffer; };
+    d.parts.forEach(function (p) {
+      var q = new Int16Array(dec(p.p)), f = new Float32Array(q.length); for (var k = 0; k < q.length; k++) { var c = k % 3; f[k] = b[0][c] + (q[k] + 32767) / 65534 * (b[1][c] - b[0][c]); }
+      var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(f, 3)); geo.setAttribute('uv', new T.BufferAttribute(new Float32Array(dec(p.u)), 2));
+      geo.setIndex(new T.BufferAttribute(p.w === 2 ? new Uint16Array(dec(p.i)) : new Uint32Array(dec(p.i)), 1)); geo.computeVertexNormals();
+      var m = new T.MeshStandardMaterial({ color: new T.Color(p.c[0], p.c[1], p.c[2]), roughness: Math.max(0.35, p.r), side: T.DoubleSide });
+      if (p.c[3] < 1) { m.transparent = true; m.opacity = Math.max(0.25, p.c[3]); m.depthWrite = false; }
+      if (p.t) { var img = new Image(); m.map = new T.Texture(img); m.map.flipY = false; m.map.wrapS = m.map.wrapT = T.RepeatWrapping; img.onload = function () { if (key) { var cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height; var cx = cv.getContext('2d'); cx.drawImage(img, 0, 0); var id = cx.getImageData(0, 0, cv.width, cv.height), a = id.data; for (var j = 0; j < a.length; j += 4) if (a[j] + a[j + 1] + a[j + 2] < 45) a[j + 3] = 0; cx.putImageData(id, 0, 0); m.map.image = cv; m.alphaTest = 0.5; } m.map.needsUpdate = true; m.needsUpdate = true; }; img.src = p.t; if (T.SRGBColorSpace) m.map.colorSpace = T.SRGBColorSpace; else m.map.encoding = T.sRGBEncoding; }
+      g.add(new T.Mesh(geo, m));
+    });
+    var box = new T.Box3().setFromObject(g), sz = box.getSize(new T.Vector3()), ctr = box.getCenter(new T.Vector3()), k = size / Math.max(sz.x, sz.y, sz.z);
+    var w = new T.Group(); g.position.set(-ctr.x, -box.min.y, -ctr.z); w.add(g); w.scale.setScalar(k); if (up) w.rotation.set(up[0], up[1], up[2]);
+    return w;
+  }
   Viewer3D({
     aria: '3D plate of food groups, glasses of water and an active person',
     scene: function (TH, root) {
-      T = TH; mm = new T.Matrix4(); var M = function (c, o) { return new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.6 }, o || {})); };
-      plate = new T.Mesh(new T.CylinderGeometry(0.95, 0.8, 0.06, 64), M(0xffffff, { roughness: 0.3 })); plate.position.set(-0.35, -0.45, 0.25); plate.rotation.x = 0.75; plate.scale.setScalar(1.25); root.add(plate);
-      var dividers = new T.Group(); plate.add(dividers);
-      Object.keys(SECT).forEach(function (k) { var a = SECT[k][0], d = new T.Mesh(new T.BoxGeometry(0.85, 0.02, 0.012), M(0xc9d3e0)); d.position.set(Math.cos(a) * 0.45, 0.04, Math.sin(a) * 0.45); d.rotation.y = -a; dividers.add(d); });
-      var geo = { cer: new T.CylinderGeometry(0.09, 0.09, 0.025, 20), pro: new T.SphereGeometry(0.04, 10, 8), veg: new T.SphereGeometry(0.07, 14, 10), milk: new T.CylinderGeometry(0.07, 0.06, 0.2, 18), fat: new T.BoxGeometry(0.09, 0.07, 0.09) };
-      Object.keys(SECT).forEach(function (k) {
-        var cnt = k === 'pro' ? 60 : 30, m = new T.InstancedMesh(geo[k], M(SECT[k][2], k === 'milk' ? { transparent: true, opacity: 0.9 } : {}), cnt);
-        if (k === 'veg') { var col = new T.Color(); for (var i = 0; i < cnt; i++) { col.setHex([0x4caf50, 0xe53935, 0xff9800, 0x8bc34a, 0xffd54f][i % 5]); m.setColorAt(i, col); } }
-        plate.add(m); IM[k] = m;
+      T = TH; var M = function (c, o) { return new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.6 }, o || {})); };
+      plate = new T.Group(); plate.position.set(-0.35, -0.45, 0.25); plate.rotation.x = 0.75; plate.scale.setScalar(1.25); root.add(plate);
+      if (window.FOOD) { var pm = foodModel('plate', 1.6); plate.add(pm); var pb = new T.Box3().setFromObject(pm); plate.userData.top = 0.03; }
+      else plate.add(new T.Mesh(new T.CylinderGeometry(0.95, 0.8, 0.06, 64), M(0xffffff, { roughness: 0.3 })));
+      var make = {
+        cer: function (i) { return foodModel('chapati', 0.5, [0, i * 1.3, 0]); },
+        pro: function (i) { return foodModel('fish', 0.45, [Math.PI / 2, 0, -0.5 + i * 0.4], true); },
+        veg: function (i) { return foodModel('apple', 0.22, [0, i * 2.1, 0]); },
+        milk: function () { return foodModel('milk', 0.4); },
+        fat: function (i) { return i % 2 ? foodModel('cookie', 0.2, [0, i, 0]) : foodModel('oil', 0.34); }
+      };
+      Object.keys(SPOT).forEach(function (k) {
+        FG[k] = SPOT[k].map(function (s, i) {
+          var o = window.FOOD ? make[k](i) : new T.Mesh(new T.SphereGeometry(0.06, 12, 8), M(0xcccccc));
+          o.position.set(s[0], 0.03 + (k === 'cer' ? i * 0.025 : 0), s[1]); o.userData.s = o.scale.x; o.scale.setScalar(0.0001); plate.add(o); return o;
+        });
       });
       for (var i = 0; i < 8; i++) {
         var gl = new T.Group(); gl.position.set(-1.25 + (i % 4) * 0.22, -0.3 + Math.floor(i / 4) * 0.5, -1.05); root.add(gl);
@@ -91,22 +119,14 @@
     },
     frame: function (t) {
       var inv = !$('investigate').hidden, v = read(inv ? 'i' : ''), c = calc(v);
-      Object.keys(SECT).forEach(function (k) {
-        var m = IM[k], per = k === 'pro' ? 10 : k === 'milk' ? 1 : 5, n = Math.min(m.count, v[k] * per);
-        for (var i = 0; i < m.count; i++) {
-          if (i >= n) { mm.makeScale(0, 0, 0); m.setMatrixAt(i, mm); continue; }
-          var p = k === 'milk' ? [Math.cos(1.6 + i * 0.25) * 0.65, Math.sin(1.6 + i * 0.25) * 0.65] : pos(k, i), y = k === 'cer' ? 0.05 + Math.floor(i / 6) * 0.026 : k === 'milk' ? 0.13 : 0.07 + (i % 3) * 0.03;
-          mm.makeTranslation(p[0], y, p[1]); m.setMatrixAt(i, mm);
-        }
-        m.instanceMatrix.needsUpdate = true;
-      });
+      Object.keys(FG).forEach(function (k) { FG[k].forEach(function (o, i) { var f = i < v[k] ? o.userData.s : 0.0001; o.scale.setScalar(o.scale.x + (f - o.scale.x) * 0.15); o.visible = o.scale.x > 0.001; }); });
       glasses.forEach(function (w, i) { var f = i < v.water ? 1 : 0.02; w.scale.y += (f - w.scale.y) * 0.1; w.position.y = -0.15 + 0.14 * w.scale.y; });
       var act = v.act / 90, ph = t * (2 + act * 7);
       P.pose(act > 0.2 ? { walk: ph, smile: 0.5 } : { smile: 0.1, slump: 0.3 }); P.position.y = -1.1 + (act > 0.2 ? Math.abs(Math.sin(ph)) * 0.04 * act : 0);
       var ratio = Math.min(1.6, c.kin / c.need), hh = Math.max(0.02, ratio / 1.6 * 1.4); meter.scale.y += (hh - meter.scale.y) * 0.1; meter.position.set(1.95, -0.95 + meter.scale.y / 2, 0.01);
       meter.material.color.setHex(Math.abs(c.kin - c.need) < 250 ? 0x3fbf6a : c.kin > c.need ? 0xff7043 : 0xffc20e);
       var L = [];
-      G.forEach(function (g) { var a = (SECT[g.k][0] + SECT[g.k][1]) / 2; L.push({ text: g.name.split(' (')[0] + ': ' + v[g.k] + ' / ' + g.ideal, obj: plate, off: new T.Vector3(Math.cos(a) * 0.5 - 0, 0.1, Math.sin(a) * 0.5), side: Math.cos(a) < 0.3 ? 'L' : 'L', info: '<b>' + g.name + '</b> give us ' + g.nut + '. Recommended about ' + g.ideal + ' portion' + (g.ideal > 1 ? 's' : '') + ' a day.' }); });
+      G.forEach(function (g) { L.push({ text: g.name.split(' (')[0] + ': ' + v[g.k] + ' / ' + g.ideal, obj: FG[g.k][0], off: new T.Vector3(0, 0.06, 0), side: 'L', info: '<b>' + g.name + '</b> give us ' + g.nut + '. Recommended about ' + g.ideal + ' portion' + (g.ideal > 1 ? 's' : '') + ' a day.' }); });
       L.push({ text: 'Water: ' + v.water + ' / 8 glasses', obj: glasses[3], side: 'R', info: '<b>Water</b> carries nutrients, removes wastes and controls body temperature.' });
       L.push({ text: 'Exercise: ' + v.act + ' min', obj: P.parts.head, side: 'R', info: '<b>Exercise</b> keeps muscles, bones, heart and lungs strong and uses up energy.' });
       L.push({ text: 'Energy in vs used', obj: meterBg, off: new T.Vector3(0, 0.7, 0), side: 'R', info: 'Green: energy from food matches energy used. Orange: much more food energy than used. Yellow: not enough.' });

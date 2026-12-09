@@ -85,11 +85,23 @@
   function lab(key, text, obj, info, off, side) { (LBL[key] = LBL[key] || []).push({ text: text, obj: obj, info: info, off: off, side: side }); }
 
   function buildDigCell(g) {
-    var cell = add(g, spindle(2.2, 0.32), M(0xe88a8a, { transparent: true, opacity: 0.55, depthWrite: false })); cell.rotation.z = Math.PI / 2;
-    var nuc = add(g, SPH, M(0x6a3fa0)); nuc.scale.set(0.32, 0.1, 0.1);
+    var cell, nuc;
+    if (window.SMC_BIN) { // downloaded model: "Smooth Muscle Cell" by _Bonehead14, CC-BY-4.0
+      var bs = atob(window.SMC_BIN), buf = new Uint8Array(bs.length); for (var b = 0; b < bs.length; b++) buf[b] = bs.charCodeAt(b); buf = buf.buffer;
+      var geo = function (po, no, cnt, io, icnt) { var q = new T.BufferGeometry(); q.setAttribute('position', new T.BufferAttribute(new Float32Array(buf, po, cnt * 3), 3)); q.setAttribute('normal', new T.BufferAttribute(new Float32Array(buf, no, cnt * 3), 3)); q.setIndex(new T.BufferAttribute(new Uint32Array(buf, io, icnt), 1)); return q; };
+      var gN = geo(155880, 186876, 2583, 0, 12960), gB = geo(217872, 260640, 3564, 51840, 13716);
+      gB.computeBoundingBox(); var bb = gB.boundingBox, c = bb.getCenter(new T.Vector3()), sz = bb.getSize(new T.Vector3()), k = 2.3 / Math.max(sz.x, sz.y, sz.z);
+      var holder = new T.Group(); holder.rotation.y = Math.PI / 2; holder.scale.set(k * 2.4, k * 2.4, k); g.add(holder);
+      var inner = new T.Group(); inner.position.copy(c).multiplyScalar(-1); holder.add(inner);
+      cell = add(inner, gB, M(0xe0503a, { transparent: true, opacity: 0.4, depthWrite: false, side: T.DoubleSide, roughness: 0.2 }));
+      add(inner, gN, M(0x7a1030, { side: T.DoubleSide, roughness: 0.3 })); gN.computeBoundingBox(); nuc = new T.Object3D(); gN.boundingBox.getCenter(nuc.position); inner.add(nuc); cell = holder;
+    } else {
+      cell = add(g, spindle(2.2, 0.32), M(0xe88a8a, { transparent: true, opacity: 0.55, depthWrite: false })); cell.rotation.z = Math.PI / 2;
+      nuc = add(g, SPH, M(0x6a3fa0)); nuc.scale.set(0.32, 0.1, 0.1);
+    }
     var mit = [];
     for (var i = 0; i < 7; i++) { var m = add(g, new T.CapsuleGeometry ? new T.CapsuleGeometry(0.025, 0.08, 4, 8) : SPH, M(0xf0a040)); m.position.set(-0.7 + i * 0.23, (i % 2 ? 0.1 : -0.11), (i % 3 - 1) * 0.06); m.rotation.z = 1.3 + i; mit.push(m); }
-    lab('dig1', 'Cell membrane', cell, '<b>Cell membrane</b>: thin outer layer that controls what enters and leaves the cell.', V(0.3, 0.26, 0), 'R');
+    lab('dig1', 'Cell membrane', cell, '<b>Cell membrane</b>: thin outer layer that controls what enters and leaves the cell.', V(0.3, 0.14, 0), 'R');
     lab('dig1', 'Nucleus', nuc, '<b>Nucleus</b>: controls the cell. A smooth muscle cell has one long nucleus in the middle.', null, 'L');
     lab('dig1', 'Cytoplasm', cell, '<b>Cytoplasm</b>: jelly-like part where the cell’s work happens.', V(-0.6, -0.12, 0.05), 'L');
     lab('dig1', 'Mitochondria', mit[5], '<b>Mitochondria</b>: release energy from food so the cell can contract.', null, 'R');
@@ -226,7 +238,7 @@
       if (FLOW) { var m = new T.Matrix4(); for (var i = 0; i < 40; i++) { var cv = FLOWC[i % 5], u = ((t * 0.25) + i / 40 * 1.7) % 1; var p = cv.getPointAt(u); m.makeScale(0.018, 0.018, 0.018); m.setPosition(p.x, p.y, p.z); FLOW.setMatrixAt(i, m); } FLOW.instanceMatrix.needsUpdate = true; }
       var labels = l <= 3 ? LBL[c + l] : (LBL[c === 'dig' ? 'dig4' : 'circ4'] || []).concat(l === 5 ? LBL.body : []);
       var ex = D[c][l - 1].ex;
-      return { title: 'Level ' + l + ': ' + LV[l - 1] + ' — ' + ex, size: dz ? 2.0 : [2.6, 3.0, 2.4, 3.5, 3.7][l - 1], labels: labels || [] };
+      return { title: 'Level ' + l + ': ' + LV[l - 1] + ' — ' + ex, size: dz ? 2.0 : [(l === 1 && $('chain').value === 'dig' && window.SMC_BIN ? 1.9 : 2.6), 3.0, 2.4, 3.5, 3.7][l - 1], labels: labels || [] };
     }
   });
 })();
